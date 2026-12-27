@@ -14,4 +14,6 @@
 5. Flagship: the browser tips up into view, then scroll drives the page inside it.
 6. Reduced motion: every loop stops and stills replace the live 3D.
 
-**Objects.** Ten 3D objects, all modelled in `lib/objects.ts`. Run `python3 tools/render-objects.py` to render them again.
+**Contact.** "Got something brewing?" over a cup of Irani chai. Four rooms trade space like the letters of her name do, each with a 3D toy that wakes up. The form is a letter: it slides into its envelope, gets sealed, and flies off only once it is really delivered.
+
+**Objects.** Fifteen 3D objects, all modelled in `lib/objects.ts`. Run `python3 tools/render-objects.py` to render them again.

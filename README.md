@@ -14,9 +14,13 @@ To undo an update, run `git revert <commit>` and push.
 
 | What | Where |
 | --- | --- |
-| Instagram and phone, if you want them shown | `site.contact` (each appears once filled) |
+| Instagram username and WhatsApp number | `site.contact` (each block appears once filled) |
 | Your exact role on SVS, Fit Nation and Altus | `projects[].role` |
 | Verified outcomes for any project | `projects[].outcomes` (hidden while empty) |
+
+## The letter in Contact
+
+Letters are delivered to `site.contact.email` by [FormSubmit](https://formsubmit.co). It needs one click, once: send yourself a letter from the live site, then press Activate in the email that arrives. Until then visitors are told their letter did not go through and are offered email or WhatsApp with their words already filled in. If the site moves to a new address, FormSubmit may ask for that click again.
 
 Photos live in `public/photos`. To swap one, replace the file or change its path in `lib/content.ts`.
 
@@ -26,5 +30,6 @@ Photos live in `public/photos`. To swap one, replace the file or change its path
 - `components/` one file per section
 - `app/work/[slug]` a page for each project, for search and sharing
 - `lib/objects.ts` the 3D objects
+- `components/Letter.tsx` and `lib/post.ts` the letter, its checks and its delivery
 - `app/globals.css` colours, type and motion rules
 - `DESIGN.md` the art direction

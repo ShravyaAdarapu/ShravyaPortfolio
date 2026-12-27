@@ -43,6 +43,7 @@ export default function Home() {
     const d = dlg.current!; d.classList.remove("in");
     setTimeout(() => { d.close(); setP(null); document.documentElement.style.overflow = ""; }, reduced() ? 0 : 800);
   }, []);
+  const write = () => { close(); setTimeout(() => document.getElementById("contact")!.scrollIntoView(), reduced() ? 20 : 820); };
   const next = p && projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
@@ -50,7 +51,7 @@ export default function Home() {
       <Tuner />
       <main><Hero /><About /><Skills /><Work open={open} /><Programmes /><Data /><Journey /><Mix /><Contact /></main>
       <dialog ref={dlg} className="sheet" aria-label={p?.name ?? "Project"} onCancel={e => { e.preventDefault(); close(); }}>
-        {p && <CaseStudy key={p.slug} p={p} close={<button className="btn btn-dark" onClick={close}>Close</button>}
+        {p && <CaseStudy key={p.slug} p={p} close={<><button className="btn btn-light" onClick={write}>Write to me</button><button className="btn btn-dark" onClick={close}>Close</button></>}
           next={<p className="mt-24"><button className="d text-left text-[clamp(2rem,5vw,4.6rem)]" onClick={() => { setP(next); dlg.current!.scrollTop = 0; }}>Next, {next!.name}</button></p>} />}
       </dialog>
       <Cursor />

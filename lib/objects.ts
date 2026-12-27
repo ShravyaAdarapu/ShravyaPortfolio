@@ -184,6 +184,113 @@ function pipeline() {
   return g;
 }
 
+/** Toys that do something when pointed at. `pose` takes 0 for resting, 1 for fully awake, and the time for small idle moves. */
+export type Toy = { root: THREE.Group; pose: (p: number, t: number) => void };
+const plate = (pts: [number, number][], depth: number, bevel = 0.05) => {
+  const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath();
+  return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5 });
+};
+const heart = (r: number, depth: number) => {
+  const s = new THREE.Shape(); s.moveTo(0, -r); s.bezierCurveTo(-r * 1.5, 0, -r * 0.9, r * 1.05, 0, r * 0.42); s.bezierCurveTo(r * 0.9, r * 1.05, r * 1.5, 0, 0, -r);
+  return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 5 });
+};
+
+/** Email: the flap lifts and a letter slides out. */
+export function letter(): Toy {
+  const g = new THREE.Group();
+  add(g, box(3.7, 2.5, 0.1, 0.05), mat(C.blush), [0, -0.2, -0.17]);
+  add(g, box(3.7, 2.5, 0.1, 0.05), mat(C.malai), [0, -0.2, 0.17]);
+  for (const x of [-1.8, 1.8]) add(g, box(0.1, 2.5, 0.4, 0.05), mat(C.malai), [x, -0.2, 0]);
+  add(g, box(3.7, 0.1, 0.4, 0.05), mat(C.malai), [0, -1.42, 0]);
+  add(g, plate([[-1.72, -1.36], [1.72, -1.36], [0, 0.02]], 0.03, 0.04), mat("#ffe2c6"), [0, 0, 0.25]);
+  const page = new THREE.Group(); g.add(page);
+  add(page, box(3.3, 2.2, 0.06, 0.03), mat("#fffaf2", { roughness: 0.7, clearcoat: 0.1 }));
+  add(page, heart(0.36, 0.05), mat(C.rani), [-1.02, 0.52, 0.05]);
+  [1.5, 1.9].forEach((w, i) => add(page, box(w, 0.13, 0.05, 0.02), mat([C.jamun, C.lilac][i]), [-0.3 + w / 2, 0.7 - i * 0.34, 0.05]));
+  [2.5, 2.2].forEach((w, i) => add(page, box(w, 0.13, 0.05, 0.02), mat(C.lilac), [-1.3 + w / 2, -0.06 - i * 0.32, 0.05]));
+  const flap = new THREE.Group(); flap.position.set(0, 1.05, 0.2); g.add(flap);
+  add(flap, plate([[-1.76, 0], [1.76, 0], [0, -1.42]], 0.05, 0.06), mat(C.rani), [0, 0, 0.02]);
+  const seal = add(flap, puck(0.26, 0.12, 0.05), mat(C.jamun), [0, -1.16, 0.16], X);
+  return { root: g, pose: (p, t) => {
+    const open = Math.min(1, p * 1.7), rise = Math.max(0, (p - 0.28) / 0.72);
+    flap.rotation.x = -open * 3.42; flap.position.z = 0.2 - open * 0.46; seal.visible = open < 0.5;
+    page.position.set(0, -0.24 + rise * 1.56 + Math.sin(t / 520) * 0.04 * rise, 0); page.rotation.z = Math.sin(t / 640) * 0.025 * rise;
+  } };
+}
+/** LinkedIn: a visiting card that turns over to smile. */
+export function card(): Toy {
+  const g = new THREE.Group();
+  const under = add(g, box(3.6, 2.2, 0.12, 0.06), mat(C.genda), [0.16, -0.14, -0.3], [0, 0, -0.12]);
+  const top = new THREE.Group(); g.add(top);
+  add(top, box(3.6, 2.2, 0.16, 0.08), mat(C.malai));
+  add(top, puck(0.62, 0.08, 0.03), mat(C.pista), [-1.02, 0.12, 0.09], X);
+  add(top, new THREE.SphereGeometry(0.21, 28, 22), mat(C.jamun), [-1.02, 0.28, 0.14]).scale.z = 0.45;
+  add(top, new THREE.SphereGeometry(0.36, 28, 22, 0, Math.PI * 2, 0, Math.PI / 2), mat(C.rani), [-1.02, -0.3, 0.12]).scale.set(1, 1, 0.4);
+  [[1.65, 0.24, C.jamun], [1.3, 0.15, C.rani], [1.5, 0.15, C.lilac]].forEach(([w, h, c], i) => add(top, box(w as number, h as number, 0.06, 0.03), mat(c as string), [-0.08 + (w as number) / 2, 0.5 - i * 0.42, 0.1]));
+  add(top, box(3.5, 2.1, 0.04, 0.02), mat(C.rani), [0, 0, -0.08]);
+  for (const x of [-0.5, 0.5]) add(top, new THREE.SphereGeometry(0.15, 24, 18), mat(C.malai), [x, 0.3, -0.12]).scale.z = 0.5;
+  add(top, new THREE.TorusGeometry(0.62, 0.1, 16, 40, Math.PI), mat(C.malai), [0, 0.02, -0.12], [0, 0, Math.PI]);
+  return { root: g, pose: (p, t) => {
+    top.rotation.y = p * Math.PI; top.position.z = Math.sin(p * Math.PI) * 1.2 + 0.05; top.position.y = Math.sin(t / 900) * 0.04;
+    under.rotation.z = -0.12 - p * 0.14; under.position.x = 0.16 + p * 0.22;
+  } };
+}
+/** Instagram: an instant camera that flashes and hands over a print. */
+export function camera(): Toy {
+  const g = new THREE.Group();
+  add(g, box(3.2, 2.35, 1.3, 0.36), mat(C.rani), [0, 0.35, 0]);
+  add(g, box(3.24, 0.72, 1.34, 0.2), mat(C.malai), [0, -0.62, 0.02]);
+  add(g, box(2.45, 0.12, 0.12, 0.05), mat(C.jamun), [0, -0.72, 0.68]);
+  add(g, puck(0.88, 0.3, 0.1), mat(C.malai), [0.12, 0.42, 0.7], X);
+  add(g, puck(0.7, 0.34, 0.1), mat(C.jamun), [0.12, 0.42, 0.8], X);
+  add(g, new THREE.TorusGeometry(0.5, 0.06, 16, 48), mat(C.genda), [0.12, 0.42, 0.98]);
+  const glass = add(g, new THREE.SphereGeometry(0.42, 32, 24), mat("#6f45d6", { roughness: 0.05, clearcoat: 1 }), [0.12, 0.42, 0.9]); glass.scale.z = 0.45;
+  const bulb = mat("#fff6df", { emissive: new THREE.Color("#ffdf9a"), emissiveIntensity: 0.12 });
+  add(g, box(0.62, 0.42, 0.18, 0.08), bulb, [-1.12, 1.08, 0.64]);
+  add(g, box(0.4, 0.34, 0.16, 0.07), mat(C.jamun), [1.18, 1.1, 0.64]);
+  add(g, puck(0.24, 0.24, 0.08), mat(C.genda), [-1.05, 1.62, 0.05]);
+  const print = new THREE.Group(); g.add(print);
+  add(print, box(2.15, 2.2, 0.07, 0.03), mat("#fffaf2", { roughness: 0.6, clearcoat: 0.2 }));
+  add(print, box(1.8, 1.55, 0.04, 0.02), mat(C.lilac), [0, 0.16, 0.04]);
+  add(print, puck(0.3, 0.05, 0.02), mat(C.genda), [0.42, 0.5, 0.07], X);
+  const hill = add(print, new THREE.SphereGeometry(0.72, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat(C.rani), [-0.22, -0.6, 0.06]); hill.scale.set(1, 0.95, 0.06);
+  return { root: g, pose: (p, t) => {
+    const out = Math.max(0, (p - 0.22) / 0.78);
+    print.position.set(0, 0.42 - out * 2.2, 0.28 + out * 0.12); print.rotation.x = -0.06 * out; print.rotation.z = Math.sin(t / 500) * 0.03 * out; print.visible = out > 0.01;
+    bulb.emissiveIntensity = 0.12 + 5 * Math.max(0, 1 - Math.abs(p - 0.2) / 0.16); g.position.y = out * 0.62;
+  } };
+}
+/** WhatsApp: a speech bubble with something to say, and a second one that pops up. */
+export function chat(): Toy {
+  const g = new THREE.Group(), big = new THREE.Group(), small = new THREE.Group(); g.add(big, small);
+  add(big, box(3.5, 2.15, 0.8, 0.4), mat(C.malai), [-0.15, -0.1, 0]);
+  add(big, plate([[-0.34, 0.4], [0.46, 0.4], [-0.3, -0.2]], 0.3, 0.14), mat(C.malai), [-1.05, -1.34, -0.15]);
+  const dots = [C.rani, C.genda, C.lilac].map((c, i) => add(big, new THREE.SphereGeometry(0.27, 32, 24), mat(c), [-1.05 + i * 0.9, -0.1, 0.45]));
+  add(small, box(1.75, 1.2, 0.66, 0.33), mat(C.rani)); add(small, plate([[-0.28, 0.26], [0.2, 0.26], [0.2, -0.1]], 0.22, 0.1), mat(C.rani), [0.42, -0.74, -0.11]);
+  add(small, heart(0.32, 0.12), mat(C.malai), [0, 0, 0.3]);
+  return { root: g, pose: (p, t) => {
+    dots.forEach((d, i) => { d.position.y = -0.1 + Math.max(0, Math.sin(t / 190 - i * 0.85)) * (0.06 + 0.3 * p); });
+    const k = 0.62 + 0.5 * p; small.scale.setScalar(k); small.position.set(1.32 + 0.12 * p, 1.02 + 0.42 * p, 0.42); small.rotation.z = -0.08 - 0.12 * p + Math.sin(t / 700) * 0.03;
+    big.rotation.z = 0.04 * p;
+  } };
+}
+/** Irani chai in a cup and saucer, with two Osmania biscuits. */
+function chai() {
+  const g = new THREE.Group(), v = (p: [number, number][]) => p.map(([x, y]) => new THREE.Vector2(x, y));
+  add(g, new THREE.LatheGeometry(v([[0, -1.3], [0.7, -1.3], [0.78, -1.22], [1.5, -1.06], [2.02, -0.86], [2.08, -0.78], [2, -0.74], [1.44, -0.93], [0.7, -1.08], [0, -1.1]]), 72), mat(C.genda, { side: THREE.DoubleSide }));
+  add(g, new THREE.LatheGeometry(v([[0, -1.04], [0.56, -1.04], [0.62, -0.94], [0.84, -0.72], [1.1, -0.18], [1.2, 0.5], [1.22, 0.62], [1.14, 0.62], [1.08, 0.5], [1, -0.1], [0.74, -0.62], [0.4, -0.84], [0, -0.86]]), 72), mat(C.malai, { side: THREE.DoubleSide }));
+  add(g, new THREE.CylinderGeometry(1.186, 1.155, 0.17, 72, 1, true), mat(C.jamun), [0, 0.24, 0]);
+  add(g, puck(1.1, 0.06, 0.02), mat("#a3541f", { roughness: 0.35, clearcoat: 0.6 }), [0, 0.42, 0]);
+  add(g, new THREE.TorusGeometry(0.42, 0.13, 18, 44, Math.PI * 1.25), mat(C.malai), [1.24, -0.05, 0], [0, 0, -Math.PI * 0.62]);
+  const bake = mat("#e6a653", { roughness: 0.75, clearcoat: 0.08 }), glaze = mat("#f7cf8b", { roughness: 0.6, clearcoat: 0.2 });
+  const biscuit = (p: V3, r: V3) => { const b = new THREE.Group(); b.position.set(...p); b.rotation.set(...r); g.add(b); add(b, puck(0.6, 0.2, 0.09), bake); add(b, puck(0.47, 0.06, 0.03), glaze, [0, 0.1, 0]); };
+  biscuit([-1.32, -0.74, 1.02], [0.12, 0, 0.16]); biscuit([-1.02, -0.5, 1.22], [0.5, 0.3, 0.3]);
+  return g;
+}
+/** A toy caught mid gesture, for the still picture. */
+const still = (make: () => Toy, p: number) => () => { const t = make(); t.pose(p, 300); return t.root; };
+export const TOYS: Record<string, () => Toy> = { letter, card, camera, chat };
+
 export const OBJECTS: Record<string, { make: () => THREE.Object3D; rot: V3; z?: number }> = {
   radio: { make: () => radio().root, rot: [0.16, -0.42, 0.03], z: 15.5 },
   mic: { make: mic, rot: [0.16, -0.5, -0.18], z: 11 },
@@ -195,6 +302,11 @@ export const OBJECTS: Record<string, { make: () => THREE.Object3D; rot: V3; z?: 
   megaphone: { make: megaphone, rot: [0.1, -0.5, 0], z: 10 },
   books: { make: books, rot: [0.4, -0.55, 0], z: 11 },
   pipeline: { make: pipeline, rot: [0.28, -0.35, 0], z: 10 },
+  letter: { make: still(letter, 0.75), rot: [0.14, -0.42, 0.04], z: 13 },
+  card: { make: still(card, 0), rot: [0.14, -0.42, 0.06], z: 11 },
+  camera: { make: still(camera, 0.8), rot: [0.12, -0.46, 0.03], z: 13 },
+  chat: { make: still(chat, 0.7), rot: [0.1, -0.42, 0], z: 12 },
+  chai: { make: chai, rot: [0.42, -0.3, 0], z: 10.5 },
 };
 
 export function stage(canvas: HTMLCanvasElement, dpr = 1) {

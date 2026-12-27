@@ -39,11 +39,13 @@ export default function Tuner() {
         <div aria-hidden className="ticks absolute inset-x-0 top-0 h-[11px]" />
         <div ref={needle} aria-hidden className="needle" />
         <ul className="hide-sm relative z-10 flex h-full items-center justify-around px-8 pt-2">
-          {stations.map((s, i) => <li key={s.id}><a data-st href={`#${s.id}`} aria-current={i === now ? "true" : undefined} className="block px-2 py-4">{s.label}</a></li>)}
+          {stations.map((s, i) => <li key={s.id}><a data-st href={`#${s.id}`} aria-current={i === now ? "true" : undefined} className={s.id === "contact" ? "call block" : "block px-2 py-4"}>{s.label}</a></li>)}
         </ul>
-        <button className="relative z-10 flex h-full w-full items-center justify-between px-5 pt-2 lg:hidden" aria-expanded={open} aria-controls="stations" onClick={() => setOpen(!open)}>
-          <span className="d text-[19px]">{open ? "Pick a station" : stations[now].label}</span><span className="font-semibold">{open ? "Close" : "Menu"}</span>
-        </button>
+        <div className="relative z-10 flex h-full items-center gap-1 pl-5 pr-2 pt-2 lg:hidden">
+          <span className="d mr-auto text-[19px]">{open ? "Pick a station" : stations[now].label}</span>
+          <a href="#contact" onClick={() => setOpen(false)} className="call">Write to me</a>
+          <button className="min-h-11 px-3 font-semibold" aria-expanded={open} aria-controls="stations" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+        </div>
       </nav>
     </>
   );

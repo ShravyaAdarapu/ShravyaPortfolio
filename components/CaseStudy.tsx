@@ -13,7 +13,7 @@ export default function CaseStudy({ p, close, next }: { p: Project; close: React
   const full = p.problem || p.execution.length;
   return (
     <article className={`min-h-full bg-c-${p.bg} fg-${p.fg} pb-28`}>
-      <div className="sticky top-0 z-20 flex justify-end p-4 lg:p-6">{close}</div>
+      <div className="sticky top-0 z-20 flex justify-end gap-2 p-4 lg:p-6">{close}</div>
       <div className="wrap -mt-6">
         <p className="text-[19px] font-semibold">{p.kind}</p>
         <h2 className="d mt-2 text-[clamp(3.2rem,12vw,11.5rem)]" style={{ fontStretch: "66%" }}>{p.name}</h2>

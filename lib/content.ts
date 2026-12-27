@@ -6,8 +6,9 @@ export const site = {
   name: "Shravya Adarapu",
   description:
     "Shravya Adarapu works across digital growth, creative strategy, technology, content, brand communication and operations. See her website projects, content work and data engineering.",
-  /** Fill these in and the contact section switches them on. */
-  contact: { email: "shravyaadarapu4@gmail.com", linkedin: "https://www.linkedin.com/in/shravya-adarapu/", instagram: "", phone: "" },
+  /** Each way to reach her shows up in Contact once it is filled in.
+   *  instagram: the username, without the @. whatsapp: digits only, starting with the country code. */
+  contact: { email: "shravyaadarapu4@gmail.com", linkedin: "https://www.linkedin.com/in/shravya-adarapu/", instagram: "", whatsapp: "" },
   /** Drop photos in public/photos and set the path here, for example "photos/listening.webp". */
   photos: {
     cutout: "photos/cutout.webp", cutoutAlt: "Shravya Adarapu smiling and leaning over a giant label",
@@ -68,6 +69,16 @@ export const strengths = [
   "Communication and relationship building", "Research and analytical thinking", "Creative problem solving",
   "Understanding business requirements", "Strategic thinking and execution", "Team and client coordination",
   "Adaptability and curiosity", "Taking ownership of projects",
+];
+
+/** The enquiry types on the letter in Contact. `ask` is the hint in the message box, `art` goes on the stamp. */
+export const purposes = [
+  { name: "Job opportunity", ask: "The role, the team, and where I can read more about it.", art: "card", bg: "lilac" },
+  { name: "Freelance project", ask: "What you need made, and when you need it.", art: "clapper", bg: "genda" },
+  { name: "Website development", ask: "What the website is for, and who will visit it.", art: "laptop", bg: "pista" },
+  { name: "Marketing collaboration", ask: "The brand, the idea, and who you want to reach.", art: "megaphone", bg: "blush" },
+  { name: "Business inquiry", ask: "What you do, and how you think I can help.", art: "chat", bg: "pista" },
+  { name: "Just saying hello", ask: "Say hello. No agenda needed.", art: "chai", bg: "rani" },
 ];
 
 export type Shelf = { name: string; short: string; bg: string; fg: string; art: string; items: string[] };
