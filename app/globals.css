@@ -203,15 +203,45 @@ button:hover > .plus, button:hover .plus { scale: 1.12; }
 .btn-icon { width: 52px; padding: 0; } .btn-icon .arrow { width: 24px; height: 24px; }
 @media (max-width: 59.99rem) { .sheet .btn:not(.btn-icon) { padding-inline: 17px; } .write-words .btn:not(.btn-icon) { padding-inline: 12px; font-size: 15.5px; } }
 
-/* Websites: all four at a glance, the big one, then the rest one at a time, with arrows and names to move between them. */
-.glance { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 26px; }
-.glance button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 9px 9px 13px; border-radius: 16px; text-align: left; transition: translate .5s cubic-bezier(.2,1.5,.4,1); }
-.glance-shot { flex: none; display: block; aspect-ratio: 16 / 10; min-height: 0; overflow: hidden; border-radius: 9px; background: #fff; }
-.glance-shot img { transition: scale .6s cubic-bezier(.2,.9,.3,1); }
-.glance-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 11px 5px 0; }
-.glance-name b { font-size: clamp(18px, 1.55vw, 25px); font-weight: 820; line-height: 1; } .glance-name .arrow { width: 22px; height: 22px; min-width: 0; min-height: 0; transition: translate .4s cubic-bezier(.2,1.6,.4,1); }
-@media (min-width: 60rem) { .glance { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; margin-top: 38px; } .glance button { padding: 11px 11px 15px; } }
-@media (hover: hover) { .glance button:hover { translate: 0 -8px; } .glance button:hover img { scale: 1.06; } .glance button:hover .arrow { translate: 0 5px; } }
+/* Projects: a bookshelf, the big website, then the rest one at a time, with arrows and names to move between them. */
+/* The bookshelf. Each book is a box: spine at the front, cover on its right side. It comes forward first, then turns. */
+.books { margin-top: 20px; }
+.books-shelf { --h: clamp(206px, 61vw, 290px); --s: clamp(36px, 11.6vw, 62px); --c: calc(var(--h) * .7); display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+.books-half { position: relative; display: flex; align-items: flex-end; padding: 16px 6px 0; perspective: 1700px; perspective-origin: 50% -22%; border-bottom: 15px solid var(--color-jamun); border-radius: 0 0 5px 5px; }
+.books-half::after { content: ""; position: absolute; inset: auto 8px -27px; height: 13px; border-radius: 50%; background: rgb(54 10 48 / .16); filter: blur(5px); }
+.books-row { flex: none; display: flex; align-items: flex-end; transform-style: preserve-3d; }
+.book { position: relative; flex: none; width: calc(var(--s) * var(--thick) + 2px); height: calc(var(--h) * var(--tall)); transform-style: preserve-3d; transition: width .62s cubic-bezier(.5,.05,.15,1); }
+.book[data-open] { width: calc(var(--c) + 20px); }
+.book-body { position: absolute; bottom: 0; left: 50%; width: calc(var(--s) * var(--thick)); height: 100%; margin-left: calc(var(--s) * var(--thick) / -2); text-align: left; transform-style: preserve-3d; translate: 0 0 calc(var(--c) / -2); rotate: y 0deg; transition: rotate .6s cubic-bezier(.4,0,.2,1), translate .45s cubic-bezier(.3,0,.2,1) .2s; }
+.book[data-open] .book-body { translate: 0 -5px 34px; rotate: y -78deg; transition: translate .4s cubic-bezier(.2,.8,.3,1), rotate .8s cubic-bezier(.3,1.25,.4,1) .16s; }
+.book-body:focus-visible { outline: none; } .book-body:focus-visible > .book-spine, .book-body:focus-visible > .book-cover { box-shadow: inset 0 0 0 5px var(--color-malai), inset 0 0 0 8px var(--color-jamun); }
+.book-spine, .book-cover, .book-back, .book-top { position: absolute; display: block; backface-visibility: hidden; }
+.book-spine { inset: 0; transform: translateZ(calc(var(--c) / 2)); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 14px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, rgb(54 10 48 / .3), rgb(54 10 48 / 0) 22%, rgb(255 255 255 / .22) 46%, rgb(255 255 255 / 0) 66%, rgb(54 10 48 / .22)), linear-gradient(currentColor 0 0) 0 7px / 100% 2.5px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 7px) / 100% 2.5px no-repeat, var(--bg); }
+.book-spine svg { flex: none; width: calc(var(--s) * .5); } .book-spine b { writing-mode: vertical-rl; font-size: min(calc(var(--s) * .5), calc((var(--h) * var(--tall) - 78px) / (var(--len) * .44))); font-stretch: 66%; line-height: 1; letter-spacing: 0; white-space: nowrap; translate: -.06em 0; }
+.book-cover, .book-back { top: 0; left: calc((var(--s) * var(--thick) - var(--c)) / 2); width: var(--c); height: 100%; background: var(--bg); }
+.book-cover { transform: rotateY(90deg) translateZ(calc(var(--s) * var(--thick) / 2)); overflow: hidden; border-radius: 2px 7px 7px 2px; padding: calc(var(--c) * .075) calc(var(--c) * .06) 0 calc(var(--c) * .125); }
+.book-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(54 10 48 / .34), rgb(54 10 48 / .05) 3.5%, rgb(255 255 255 / .3) 5%, rgb(54 10 48 / .2) 7%, rgb(54 10 48 / 0) 10%); pointer-events: none; }
+.book-cover > * { visibility: hidden; transition: visibility 0s .5s; } .book[data-open] .book-cover > * { visibility: visible; transition-delay: 0s; }
+.book-back { transform: rotateY(-90deg) translateZ(calc(var(--s) * var(--thick) / 2)); }
+.book-top { left: 2px; right: 2px; top: calc(var(--c) / -2 + 3px); height: var(--c); transform: rotateX(90deg); background: linear-gradient(90deg, var(--bg) 4px, transparent 4px calc(100% - 4px), var(--bg) calc(100% - 4px)), repeating-linear-gradient(90deg, #e6cfae 0 1px, #f6e6cd 1px 5px); }
+.book-cover > b { display: block; font-size: min(calc(var(--c) * .165), calc(var(--c) * 1.76 / var(--word))); line-height: .9; } .book-cover > small { display: block; margin-top: calc(var(--c) * .03); font-size: clamp(12px, calc(var(--c) * .062), 17px); font-weight: 600; line-height: 1.2; }
+.book-art { position: absolute; left: 12.5%; right: 0; bottom: 0; top: 47%; overflow: hidden; border-radius: 10px 0 0 0; } .book-art > img { width: 184%; max-width: none; margin-left: -42%; } [data-of=fit-nation-gym] .book-art > img { width: 152%; margin-left: -26%; }
+.book-art .coach { width: 84%; margin: 0 auto; display: block; } .book-art > svg:not(.coach) { position: absolute; inset: 0; width: 100%; height: 100%; } .book-art > svg:not(.coach) + svg { inset: 8% 30% auto; width: 40%; height: auto; }
+.book-slips { position: absolute; inset: 0; } .book-slips i { position: absolute; left: 6%; right: 16%; top: calc(4% + var(--k, 0) * 25%); height: 21%; display: grid; align-items: center; justify-content: end; padding: 0 12px; border-radius: 6px; background: var(--color-malai); color: var(--color-jamun); font: 800 calc(var(--c) * .085)/1 var(--font-display); font-style: normal; } .book-slips i:nth-child(2) { --k: 1; } .book-slips i:nth-child(3) { --k: 2; } .book-slips i:nth-child(4) { --k: 3; } .book-slips i[data-odd] { left: -4%; right: 6%; background: var(--color-rani); color: var(--color-malai); rotate: -4deg; }
+.books-toy { flex: 0 1 auto; min-width: 0; align-self: flex-end; } .books-chai { width: 30vw; max-width: 170px; margin: 0 2px -6px auto; }
+.books-note { display: grid; gap: 8px 40px; margin-top: 26px; font-size: 18px; line-height: 1.4; } .books-note p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; } .books-note b { font-size: clamp(1.9rem, 3vw, 2.9rem); line-height: 1; } .books-note span { font-weight: 600; font-size: 17px; }
+.books-note .btn { gap: 8px; } .books-note .btn .arrow { width: 21px; height: 21px; min-width: 0; min-height: 0; } .books-out { border: 2.5px solid var(--color-jamun); }
+@media (hover: hover) { .book:not([data-open]) .book-body:hover { translate: 0 -9px calc(var(--c) / -2 + 46px); transition: translate .35s cubic-bezier(.2,1.5,.4,1); } .book[data-open] .book-body:hover { rotate: y -86deg; transition-delay: 0s; } }
+@media (min-width: 60rem) {
+  .books { margin-top: 26px; perspective: 1900px; perspective-origin: 50% -80px; }
+  .books-shelf { --h: clamp(280px, min(26.5vw, 48svh), 400px); --s: clamp(56px, 5.5vw, 88px); display: flex; justify-content: center; gap: 0; border-bottom: 20px solid var(--color-jamun); border-radius: 0 0 6px 6px; position: relative; }
+  .books-shelf::after { content: ""; position: absolute; inset: auto 14px -36px; height: 16px; border-radius: 50%; background: rgb(54 10 48 / .18); filter: blur(7px); }
+  .books-shelf { transform-style: preserve-3d; } .books-half { padding: 22px 0 0; border: 0; perspective: none; transform-style: preserve-3d; } .books-half::after { display: none; }
+  .book[data-open] { width: calc(var(--c) + 46px); } .book[data-open] .book-body { translate: 0 -6px 60px; rotate: y -74deg; }
+  .book-spine { padding: 20px 0 18px; gap: 16px; }
+  .books-toy { width: clamp(120px, 14vw, 215px); margin: 0 22px -5px 0; } .books-chai { width: clamp(105px, 11.6vw, 175px); max-width: none; margin: 0 0 -7px 26px; }
+  .books-note { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: center; margin-top: 34px; font-size: 19px; } .books-note p:first-child { display: block; } .books-note span { display: block; margin-top: 4px; }
+}
 .pair { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Everything here leaves the last 88px free for the switcher, whatever the height of the screen. */

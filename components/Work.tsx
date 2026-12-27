@@ -4,6 +4,7 @@ import { flagship, projects, type Project } from "@/lib/content";
 import { clamp, lerp, reduced, trackProgress } from "@/lib/util";
 import { play } from "@/lib/sound";
 import { Arrow, Art, Browser, Pic, Rise, Seam } from "./bits";
+import Books from "./Books";
 
 export const caseHref = (slug: string) => (process.env.NEXT_PUBLIC_PREVIEW ? "#work" : `/work/${slug}`);
 type Open = (p: Project, e: MouseEvent) => void;
@@ -135,17 +136,10 @@ export default function Work({ open }: { open: Open }) {
     <section id="work" className="relative">
       <div className="relative bg-malai pb-(--out) pt-(--air)">
         <div className="wrap grid items-end gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <Rise className="d h2">Websites with somewhere to go</Rise>
-          <p className="max-w-[26rem] text-[19px] lg:pb-3">Here are all four. Press one to jump to it, or keep scrolling to see them one by one.</p>
+          <Rise className="d h2">Pull one off the shelf</Rise>
+          <p className="max-w-[27rem] text-[19px] lg:pb-3">Four websites and three apps. Press a book to turn it around, or keep scrolling to meet them one by one.</p>
         </div>
-        <ol className="wrap glance">
-          {projects.map((p, i) => (
-            <li key={p.slug}><button onClick={() => go(i)} aria-label={`Go to ${p.name}`} className={`bg-c-${p.bg} fg-${p.fg}`}>
-              <span className="glance-shot"><Pic shot={p.shots[0]} /></span>
-              <span className="glance-name"><b className="d">{p.name}</b><Arrow to="down" /></span>
-            </button></li>
-          ))}
-        </ol>
+        <Books go={slug => { const i = projects.findIndex(p => p.slug === slug); if (i >= 0) go(i); else document.getElementById(`app-${slug}`)?.scrollIntoView(); }} />
         <Seam color="rani" />
       </div>
       <div className="relative">
