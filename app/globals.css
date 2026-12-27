@@ -114,3 +114,7 @@ input[type=range].fader:active { cursor: grabbing; }
   .sheet.in { clip-path: none; }
   .intro { display: none; }
 }
+
+.station{animation:station .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes station{from{clip-path:inset(0 100% 0 0);font-stretch:50%}to{clip-path:inset(-10% -5% -10% 0)}}
+@media (prefers-reduced-motion:reduce){.station{animation:none}}
