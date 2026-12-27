@@ -96,13 +96,31 @@ export const projects: Project[] = [
   },
   {
     slug: "svs-medical-institutions", name: "SVS Medical Institutions", kind: "Institutional website", bg: "pista", fg: "jamun", art: "campus",
-    intro: "A website project for a group of medical institutions.",
-    url: "", problem: "", role: ["Website project"], execution: [], outcomes: [], shots: [],
+    intro: "Medical, dental and nursing colleges in Mahabubnagar, under one roof online.",
+    url: "https://svsgroupofinstitutions.vercel.app/",
+    problem: "Three colleges and a teaching hospital serve very different visitors: applicants, students, parents, faculty and patients. The site had to let each of them find their own door quickly.",
+    role: ["Website project"],
+    execution: ["Separate homes for medicine, dentistry and nursing, with undergraduate and postgraduate courses", "Notice board, downloads and mandatory disclosures within easy reach", "Clear routes to admissions, the hospital and campus portals", "Hero film and photography from the campus itself"],
+    outcomes: [],
+    shots: [
+      { src: "work/svs-home.webp", w: 1374, h: 868, alt: "SVS Group of Institutions home page with students in a lecture hall" },
+      { src: "work/svs-colleges.webp", w: 1374, h: 868, alt: "SVS page introducing the medical, dental and nursing colleges" },
+      { src: "work/svs-phone.webp", w: 485, h: 990, alt: "SVS home page on a phone", phone: true },
+    ],
   },
   {
-    slug: "fit-nation-gym", name: "Fit Nation Gym", kind: "Fitness website", bg: "genda", fg: "jamun", art: "dumbbell",
-    intro: "A website project for early alarms and heavy plates.",
-    url: "", problem: "", role: ["Website project"], execution: [], outcomes: [], shots: [],
+    slug: "fit-nation-gym", name: "Fit Nation Gym", kind: "Fitness website, concept preview", bg: "genda", fg: "jamun", art: "dumbbell",
+    intro: "Show up. Get stronger. A website for a Hyderabad gym with several branches.",
+    url: "https://fit-nation.shravyaadarapu4.workers.dev/",
+    problem: "Choosing a gym is a local decision. People want to know which branch is close, what is inside it and how to start, before they ever walk in.",
+    role: ["Website project"],
+    execution: ["Branch finder with search, area filters and a map", "Trainers, equipment and facilities shown branch by branch", "Programmes for strength training, yoga and Zumba", "Visit booking and enquiries always in reach on phones"],
+    outcomes: [],
+    shots: [
+      { src: "work/fit-home.webp", w: 1374, h: 868, alt: "Fit Nation Hyderabad home page reading Show up, get stronger" },
+      { src: "work/fit-programs.webp", w: 1374, h: 868, alt: "Fit Nation programmes: strength training, yoga and Zumba" },
+      { src: "work/fit-phone.webp", w: 485, h: 990, alt: "Fit Nation home page on a phone", phone: true },
+    ],
   },
 ];
 

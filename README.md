@@ -15,7 +15,7 @@ To go live, push to GitHub and import the repo on Vercel. No settings needed.
 | Final domain | `site.url` |
 | Email, LinkedIn, Instagram, phone | `site.contact` (each appears once filled) |
 | Portrait and behind the scenes photo | put files in `public/photos`, set the paths in `site.photos` |
-| SVS and Fit Nation links, screenshots, role and story | `projects`, put images in `public/work` |
+| Your exact role on SVS, Fit Nation and Altus | `projects[].role` |
 | Verified outcomes for any project | `projects[].outcomes` (hidden while empty) |
 
 Portrait works best at 4:5, about 1200 by 1500 px, saved as WebP. The behind the scenes photo is wide, about 2000 by 1200 px.

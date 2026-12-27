@@ -133,8 +133,8 @@ export default function Hero() {
       <div className="px-4 pt-2 lg:px-9"><Name /></div>
       <div className="relative z-10 grid flex-1 grid-cols-1 items-end gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:px-10">
         <div className="order-2 max-w-[42rem] pb-6 lg:order-1 lg:pb-[3vw]">
-          <p className="d text-[clamp(1.75rem,3.1vw,3.2rem)] leading-[1.04]">My name means worth hearing. I help good work get heard.</p>
-          <p className="mt-4 max-w-[33rem] text-[18px] lg:text-[20px]">I work across digital growth, creative strategy, technology, content, brand communication and operations.</p>
+          <p className="d text-[clamp(2.1rem,4.1vw,4.3rem)] leading-[.98]">I find the idea,<br />then bring it to life.</p>
+          <p className="mt-4 max-w-[33rem] text-[18px] lg:text-[20px]">I am Shravya. I plan websites, write scripts, grow brands online and keep teams moving, wherever creative, technology and business meet.</p>
           <div className="mt-6 flex flex-wrap gap-3"><a className="btn btn-dark" href="#work">See my work</a><a className="btn btn-light" href="#about">Meet me first</a></div>
         </div>
         <div className="order-1 mx-auto -mt-[22vw] w-[min(100%,max(440px,68vw))] lg:order-2 lg:-mb-[6vw] lg:-mt-[19vw] lg:w-[min(100%,820px)] pointer-events-none"><Radio /></div>
