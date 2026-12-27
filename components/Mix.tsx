@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { mixer, site } from "@/lib/content";
-import { asset, loopWhileVisible, reduced } from "@/lib/util";
+import { loopWhileVisible, pic, reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
 import { Rise, Seam } from "./bits";
 
@@ -52,7 +52,7 @@ function Prints() {
       {site.prints.map((p, i) => (
         <figure key={p.src} data-cursor="Drag me" onPointerDown={lift} className="print w-[66vw] max-w-[290px] flex-none snap-center select-none bg-malai p-3 lg:w-[23vw] lg:max-w-[370px]" style={{ rotate: `${[-5, 3, -2, 6][i % 4]}deg` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(p.src)} width={p.w} height={p.h} alt={p.alt} loading="lazy" draggable={false} className="aspect-[5/6] w-full object-cover" />
+          <img {...pic(p.src, "28vw")} width={p.w} height={p.h} alt={p.alt} loading="lazy" draggable={false} className="aspect-[5/6] w-full object-cover" />
           <figcaption className="d pb-1 pt-3 text-[20px] lg:text-[23px]">{p.note}</figcaption>
         </figure>
       ))}

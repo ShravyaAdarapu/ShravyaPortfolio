@@ -1,4 +1,9 @@
 export const asset = (p: string) => (process.env.NEXT_PUBLIC_ASSET_BASE ?? "/") + p;
+const SMALL: Record<string, number> = JSON.parse(process.env.SMALL ?? "{}");
+/** Picture attributes: phones get the small copy that `tools/small.mjs` makes, everything else gets the full one. `wide` is how much of a laptop screen it fills. */
+export const pic = (src: string, wide = "50vw") => ({ ...(SMALL[src] && { sizes: `(max-width: 60rem) 60vw, ${wide}`, srcSet: `${asset("small/" + src)} 720w, ${asset(src)} ${SMALL[src]}w` }), src: asset(src) });
+/** The display font as `document.fonts.load` wants it. */
+export const face = (el: Element) => `900 100px ${getComputedStyle(el).fontFamily.split(",")[0]}`;
 export const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

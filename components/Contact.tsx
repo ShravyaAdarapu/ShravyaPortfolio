@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
 import { byEmail, byGmail, byWhatsApp } from "@/lib/post";
-import { asset } from "@/lib/util";
+import { asset, pic } from "@/lib/util";
 import { play } from "@/lib/sound";
 import { Rise } from "./bits";
 import Letter from "./Letter";
@@ -64,7 +64,7 @@ function Ways() {
       ))}
       <div className="ways-face">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(site.photos.contact)} alt={site.photos.contactAlt} loading="lazy" draggable={false} />
+        <img {...pic(site.photos.contact, "20vw")} alt={site.photos.contactAlt} loading="lazy" draggable={false} />
       </div>
     </div>
   );

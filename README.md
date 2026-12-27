@@ -28,7 +28,7 @@ PrepWise, Travel Advisor and FinSight sit in `apps`. Add a `live` link to show a
 
 Letters are delivered to `site.contact.email` by [FormSubmit](https://formsubmit.co). It needs one click, once: send yourself a letter from the live site, then press Activate in the email that arrives. Until then FormSubmit holds the letters, the page says so, and visitors are offered their own email with their words already filled in. Waiting letters are delivered once you activate. If the site moves to a new address, FormSubmit may ask for that click again.
 
-Photos live in `public/photos`. To swap one, replace the file or change its path in `lib/content.ts`.
+Photos live in `public/photos`. To swap one, replace the file or change its path in `lib/content.ts`. Phones get a smaller copy of every large picture, and that copy is made on its own at each build (`tools/small.mjs`).
 
 ## Map
 
@@ -38,5 +38,6 @@ Photos live in `public/photos`. To swap one, replace the file or change its path
 - `lib/objects.ts` the 3D objects
 - `components/Books.tsx` the bookshelf, `components/Apps.tsx` the three apps you can play with, `components/Drawn.tsx` their drawings
 - `components/Letter.tsx` and `lib/post.ts` the letter, its checks and its delivery
+- `app/fonts` the three open fonts, trimmed to the letters and weights the site uses
 - `app/globals.css` colours, type and motion rules
 - `DESIGN.md` the art direction

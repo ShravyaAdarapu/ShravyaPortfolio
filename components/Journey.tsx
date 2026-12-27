@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { journey } from "@/lib/content";
-import { asset, clamp, loopWhileVisible, reduced } from "@/lib/util";
+import { clamp, loopWhileVisible, pic, reduced } from "@/lib/util";
 import { Art, Rise, Seam } from "./bits";
 
 /** 150 people, drawn one by one. They wander in, find their places, and step aside for your cursor. */
@@ -68,7 +68,7 @@ function Path() {
             <div className={`stop-pic mt-4 lg:mt-0 lg:row-start-1 ${i % 2 ? "lg:col-start-1" : "lg:col-start-2"}`}>
               {j.photo
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={asset(j.photo.src)} alt={j.photo.alt} loading="lazy" decoding="async" className={`max-h-[300px] w-full rounded-[14px] object-cover lg:h-[clamp(250px,20.5vw,345px)] lg:max-h-none ${i % 2 ? "lg:-rotate-2" : "lg:rotate-2"}`} />
+                ? <img {...pic(j.photo.src, "36vw")} alt={j.photo.alt} loading="lazy" decoding="async" className={`max-h-[300px] w-full rounded-[14px] object-cover lg:h-[clamp(250px,20.5vw,345px)] lg:max-h-none ${i % 2 ? "lg:-rotate-2" : "lg:rotate-2"}`} />
                 : j.art && <Art name={j.art} className="h-[170px] w-full lg:h-[clamp(210px,18vw,290px)]" />}
             </div>
           </li>

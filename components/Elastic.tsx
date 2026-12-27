@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { clamp, lerp, loopWhileVisible, reduced } from "@/lib/util";
+import { clamp, face, lerp, loopWhileVisible, reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
 
 type Props = {
@@ -44,7 +44,7 @@ export default function Elastic({ text, size, className = "" }: Props) {
     };
     let stop = () => {};
     const fit = () => { if (!dead && w.length) { layout(); draw(0); } };
-    document.fonts.load("900 100px 'Anybody Variable'").finally(() => {
+    document.fonts.load(face(box)).finally(() => {
       if (dead) return; measure(); layout(); draw(1500);
       if (!reduced()) stop = loopWhileVisible(box, draw);
     });

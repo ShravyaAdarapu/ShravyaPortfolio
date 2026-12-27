@@ -8,12 +8,19 @@ import Elastic from "./Elastic";
 /** Her name is one word on one line, edge to edge, on every screen. A phone gives the letters a little less room to trade, so they stay tall. */
 const size = (width: number, min: number) => Math.min(width / (min * (width < 700 ? 1.09 : 1.2)), innerHeight * 0.41);
 
+const canDraw3D = () => {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!gl) return false;
+  const info = gl.getExtension("WEBGL_debug_renderer_info"), chip = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(chip);
+};
+
 /** The radio is a live 3D model. It falls back to a still when WebGL or motion is unavailable. */
 function Radio() {
   const wrap = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
   useEffect(() => {
-    if (reduced()) return;
+    // the still picture is enough when motion is unwanted, data is being saved, or there is no graphics chip to draw with
+    if (reduced() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || !canDraw3D()) return;
     let clean = () => {}, dead = false;
     const start = async () => {
       try {
@@ -28,7 +35,11 @@ function Radio() {
         const off = onHit(() => { thump = 1; }), tune = () => { thump = 1; kick += 0.32; };
         addEventListener("station", tune);
         addEventListener("pointermove", move); addEventListener("resize", size);
+        let frames = 0, spent = 0, before = 0;
         const stop = loopWhileVisible(wrap.current!, t => {
+          // if this device cannot keep up, give the still picture back instead of a slow page
+          if (++frames > 12 && frames <= 72) { spent += Math.min(120, t - before); if (frames === 72 && spent / 60 > 42) { setLive(false); clean(); return; } }
+          before = t;
           rx = lerp(rx, my * 0.45, 0.06); ry = lerp(ry, mx * 0.95, 0.06); thump *= 0.9;
           spin = lerp(spin, spin + (scrollY - last) * 0.012, 0.9) + kick; kick *= 0.9; last = scrollY;
           r.root.rotation.set(0.16 + rx + Math.sin(t / 1700) * 0.03, -0.42 + ry + scrollY * 0.0006, 0.03 + Math.sin(t / 1300) * 0.035);
@@ -43,7 +54,8 @@ function Radio() {
         clean = () => { stop(); off(); removeEventListener("station", tune); removeEventListener("pointermove", move); removeEventListener("resize", size); s.dispose(); };
       } catch { /* the still image stays */ }
     };
-    const id = setTimeout(start, 900);
+    // after the opening, when the browser has a moment
+    const id = setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 1200 }) : start()), Math.max(300, 1500 - performance.now()));
     return () => { dead = true; clearTimeout(id); clean(); };
   }, []);
   return (
@@ -83,7 +95,7 @@ export default function Hero() {
         <a href="#top" className="d min-h-11 content-center whitespace-nowrap text-[19px] no-underline">Shravya Adarapu</a>
         <div className="flex items-center gap-6"><SoundButton /><a href="#letter" data-write className="hide-sm link content-center min-h-11 font-semibold">Write to me</a></div>
       </header>
-      <div className="px-4 pt-2 lg:px-9"><h1 aria-label="Shravya Adarapu"><Elastic text="SHRAVYA" size={size} /></h1></div>
+      <div className="hero-name mx-4 mt-2 lg:mx-9"><h1 aria-label="Shravya Adarapu"><Elastic text="SHRAVYA" size={size} /></h1></div>
       <div className="hero-grid">
         <div className="hero-line">
           <p aria-live="polite" className="d"><span key={n} className="station block">{s.a}<br />{s.b}</span></p>

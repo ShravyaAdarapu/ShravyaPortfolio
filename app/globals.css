@@ -12,8 +12,8 @@
   --color-pista: #c5e294;
   --color-blush: #ffc6d5;
   --color-violet: #7443d0;
-  --font-display: "Anybody Variable", "Arial Black", sans-serif;
-  --font-sans: "Instrument Sans Variable", "Segoe UI", sans-serif;
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
+  --font-sans: var(--font-instrument), "Segoe UI", sans-serif;
   --breakpoint-lg: 60rem;
 }
 /* One spacing scale. air: from a section's edge to its heading. out: from its last line to the next section, wavy edge included. gap: between two parts of the same section. */
@@ -52,14 +52,17 @@ button { cursor: pointer; }
 .seam i { flex: 1; height: 100%; margin-right: -1px; border-radius: 99px 99px 0 0; background: currentColor; transform-origin: bottom; transform: scaleY(var(--h, .3)); will-change: transform; }
 
 /* Opening: seven bars, one per letter, then the curtain leaves as bars too. Pure CSS, so it always finishes. */
-.intro { position: fixed; inset: 0; z-index: 90; display: flex; pointer-events: none; animation: gone 0s 2.1s forwards; }
-.intro b { flex: 1; margin-right: -1px; background: var(--color-rani); display: grid; place-items: center; animation: lift .8s cubic-bezier(.7,0,.2,1) forwards; animation-delay: calc(1.05s + var(--i) * 55ms); }
+.intro { position: fixed; inset: 0; z-index: 90; display: flex; pointer-events: none; animation: gone 0s 1.5s forwards; } [data-seen] .intro { display: none; }
+.intro b { flex: 1; margin-right: -1px; background: var(--color-rani); display: grid; place-items: center; animation: lift .7s cubic-bezier(.7,0,.2,1) forwards; animation-delay: calc(.5s + var(--i) * 45ms); }
 .intro b span { color: var(--color-malai); font: 900 clamp(2.6rem, 13vw, 12rem)/1 var(--font-display); font-stretch: 50%; animation: hum .62s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -170ms); }
 @keyframes hum { from { transform: scaleY(.35); } to { transform: scaleY(1.7); } }
 @keyframes lift { to { transform: translateY(-101%); } }
 @keyframes gone { to { visibility: hidden; } }
 
 .name { font-family: var(--font-display); font-weight: 900; line-height: .74; display: flex; flex-wrap: nowrap; width: 100%; min-width: 0; user-select: none; }
+/* The name is its real size from the very first paint, so nothing below it jumps. Elastic.tsx takes over from here. 2.667em is the word at its narrowest. */
+.hero-name { container-type: inline-size; } .hero-name .name { justify-content: space-between; font-size: min(calc(100cqi / 2.907), 41svh); font-stretch: 54.5%; }
+@container (min-width: 700px) { .hero-name .name { font-size: min(calc(100cqi / 3.2005), 41svh); font-stretch: 60%; } }
 .name span { flex: none; text-align: center; font: inherit; line-height: inherit; white-space: nowrap; overflow: visible; padding: 0; color: inherit; transition: color .25s; }
 .name span:hover { color: var(--color-rani); }
 
@@ -441,7 +444,7 @@ button:hover > .plus, button:hover .plus { scale: 1.12; }
 .post-clip { position: relative; z-index: 2; clip-path: inset(-80px -80px 5px); }
 .paper { position: relative; margin-inline: clamp(9px,3.4vw,52px); padding: clamp(22px,4.4vw,60px) clamp(17px,5.2vw,74px) calc(var(--env) + 20px); border-radius: 8px 8px 0 0; background: #fffaf2; color: var(--color-jamun); font: 820 clamp(1.5rem, 2.3vw, 2.55rem)/1.22 var(--font-display); font-stretch: 75%; letter-spacing: -.01em; }
 .paper-top { display: flex; justify-content: space-between; align-items: flex-start; min-height: clamp(96px,8.6vw,132px); }
-.hand, .ink { font-family: "Kalam", cursive; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: #5a28c6; }
+.hand, .ink { font-family: var(--font-kalam), cursive; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: #5a28c6; }
 .hand { font-size: clamp(19px,1.5vw,25px); }
 .paper-hi { font-size: 1.62em; margin-bottom: .22em; }
 .paper-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .38em; } .paper label { text-wrap: balance; }

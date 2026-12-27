@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
-import { asset, reduced, trackProgress } from "@/lib/util";
+import { asset, pic, reduced, trackProgress } from "@/lib/util";
 import type { Shot } from "@/lib/content";
 
 /** Equaliser bars that rise out of the bottom of a section in the colour of the next one. */
@@ -54,9 +54,9 @@ export function Art({ name, className = "", float = true, alt = "" }: { name: st
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={asset(`obj/${name}.webp`)} alt={alt} loading="lazy" decoding="async" draggable={false} className={`object-contain ${float ? "float" : ""} ${className}`} />;
 }
-export function Pic({ shot, className = "", eager }: { shot: Shot; className?: string; eager?: boolean }) {
+export function Pic({ shot, className = "", eager, wide }: { shot: Shot; className?: string; eager?: boolean; wide?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={asset(shot.src)} width={shot.w} height={shot.h} alt={shot.alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} className={`block h-auto w-full ${className}`} />;
+  return <img {...pic(shot.src, wide)} width={shot.w} height={shot.h} alt={shot.alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} className={`block h-auto w-full ${className}`} />;
 }
 export function Browser({ url, children, className = "" }: { url: string; children: ReactNode; className?: string }) {
   return (

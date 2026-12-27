@@ -16,7 +16,7 @@ const TALL = [1, 0.92, 0.97, 0.88, 0.95, 1, 0.9], THICK = [1.12, 0.9, 1.06, 0.94
 
 const Cover = ({ b }: { b: Book }) => (
   <span className="book-art">
-    {b.shot ? <Pic shot={b.shot} />
+    {b.shot ? <Pic shot={b.shot} wide="36vw" />
       : b.slug === "prepwise" ? <Coach />
       : b.slug === "travel-advisor" ? <><Town /><Pin /></>
       : <span className="book-slips">{["₹30", "₹460", "₹96,000", "₹150"].map((s, i) => <i key={s} data-odd={i === 2 || undefined}>{s}</i>)}</span>}

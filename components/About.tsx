@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { disciplines, fits, site, story, strengths } from "@/lib/content";
-import { asset, clamp, lerp, reduced, trackProgress } from "@/lib/util";
+import { clamp, face, lerp, pic, reduced, trackProgress } from "@/lib/util";
 import { play } from "@/lib/sound";
 import Elastic from "./Elastic";
 import { Arrow, Rise, Seam } from "./bits";
@@ -32,7 +32,7 @@ function Misfit() {
         st.style.setProperty("--her", Math.min(room, st.clientWidth * (phone() ? 1.06 : 0.5)) + "px");
       });
     };
-    document.fonts.load("900 100px 'Anybody Variable'").finally(() => {
+    document.fonts.load(face(ruler.current!)).finally(() => {
       if (dead) return;
       const words = [...ruler.current!.children] as HTMLElement[]; em = words.map(() => []);
       [50, 100, 150].forEach((s, k) => { ruler.current!.style.fontStretch = s + "%"; words.forEach((w, j) => (em[j][k] = w.getBoundingClientRect().width / 100)); });
@@ -63,7 +63,7 @@ function Misfit() {
         </div>
         <div ref={perch} className="perch">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(site.photos.cutout)} width={951} height={1120} alt={site.photos.cutoutAlt} loading="lazy" draggable={false} onClick={hop} className="her" />
+          <img {...pic(site.photos.cutout, "34vw")} width={951} height={1120} alt={site.photos.cutoutAlt} loading="lazy" draggable={false} onClick={hop} className="her" />
           <div ref={label} aria-hidden className="misfit-label" data-own={last || undefined} style={{ background: `var(--color-${now.bg})`, color: `var(--color-${now.fg})`, fontSize: fs || undefined }}>
             {last && fs ? <Elastic text={now.name.toUpperCase()} size={own} /> : <div key={i} className="misfit-word" data-tail={/[gpqy]/.test(now.name) || undefined} style={fit?.word[i]}>{[...now.name].map((c, k) => <b key={k} style={{ ["--k" as string]: k }}>{c === " " ? "\u00a0" : c}</b>)}</div>}
           </div>
@@ -79,7 +79,7 @@ function Misfit() {
 /** Her story in one breath, with pictures sitting inside the sentence. Point at one to see it large. */
 function Story() {
   const text = useRef<HTMLParagraphElement>(null), big = useRef<HTMLDivElement>(null);
-  const [n, show] = useState(-1), pics = story.filter(s => typeof s !== "string"), pic = pics[n];
+  const [n, show] = useState(-1), pics = story.filter(s => typeof s !== "string"), shown = pics[n];
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -14% 0px" });
     text.current!.querySelectorAll(".peek").forEach(e => io.observe(e));
@@ -103,14 +103,14 @@ function Story() {
           return (
             <span key={i} className="peek" style={{ background: `var(--color-${s.bg ?? "rani"})`, ["--w" as string]: s.wide ?? 2 }} onPointerEnter={e => { if (e.pointerType === "mouse") { show(at); play(at, 0.08); } }} onPointerLeave={() => show(-1)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(s.src)} alt={s.alt} loading="lazy" draggable={false} className={s.art ? "object-contain p-[.06em]" : "object-cover"} style={{ objectPosition: s.at }} />
+              <img {...pic(s.src, "20vw")} alt={s.alt} loading="lazy" draggable={false} className={s.art ? "object-contain p-[.06em]" : "object-cover"} style={{ objectPosition: s.at }} />
             </span>
           );
         })}
       </p>
-      <div ref={big} aria-hidden className="peek-big" data-on={pic ? true : undefined} style={{ background: `var(--color-${pic?.bg ?? "rani"})` }}>
+      <div ref={big} aria-hidden className="peek-big" data-on={shown ? true : undefined} style={{ background: `var(--color-${shown?.bg ?? "rani"})` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {pics.map((p, i) => <img key={p.src} src={asset(p.src)} alt="" loading="lazy" className={p.art ? "object-contain p-8" : "object-cover"} style={{ opacity: i === n ? 1 : 0, objectPosition: p.at }} />)}
+        {pics.map((p, i) => <img key={p.src} {...pic(p.src, "30vw")} alt="" loading="lazy" className={p.art ? "object-contain p-8" : "object-cover"} style={{ opacity: i === n ? 1 : 0, objectPosition: p.at }} />)}
       </div>
     </>
   );
