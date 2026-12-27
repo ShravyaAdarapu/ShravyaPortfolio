@@ -43,7 +43,7 @@ export default function Tuner() {
         </ul>
         <div className="relative z-10 flex h-full items-center gap-1 pl-5 pr-2 pt-2 lg:hidden">
           <span className="d mr-auto text-[19px]">{open ? "Go to" : stations[now].label}</span>
-          <a href="#contact" onClick={() => setOpen(false)} className="call">Write to me</a>
+          <a href="#letter" data-write onClick={() => setOpen(false)} className="call">Write to me</a>
           <button className="min-h-11 px-3 font-semibold" aria-expanded={open} aria-controls="stations" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
         </div>
       </nav>

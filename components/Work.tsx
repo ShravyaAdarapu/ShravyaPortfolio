@@ -15,20 +15,20 @@ function Flagship({ sec, open }: { sec: RefObject<HTMLDivElement | null>; open: 
   useEffect(() => {
     let cur = 0; const still = reduced();
     return trackProgress(sec.current!, t => {
-      const enter = clamp(t / 0.16), s = clamp((t - 0.14) / 0.8) * (flagship.length - 1) , i = Math.min(flagship.length - 1, Math.round(s));
+      const enter = clamp(1 - sec.current!.getBoundingClientRect().top / (innerHeight * 0.6)), s = clamp((t - 0.05) / 0.85) * (flagship.length - 1), i = Math.min(flagship.length - 1, Math.round(s));
       if (i !== cur) { cur = i; setStep(i); play(i * 2, 0.08); }
       const a = Math.floor(s), e = clamp((s - a - 0.2) / 0.6), k = e * e * (3 - 2 * e);
       const y = lerp(flagship[a].y, flagship[Math.min(a + 1, flagship.length - 1)].y, k);
       long.current!.style.transform = `translate3d(0,${-y * Math.max(0, long.current!.offsetHeight - view.current!.clientHeight)}px,0)`;
       if (still) return;
       const o = 1 - Math.pow(1 - enter, 3);
-      frame.current!.style.transform = `perspective(1600px) translate3d(0,${lerp(38, 0, o)}vh,0) rotateX(${lerp(38, 0, o)}deg) rotateY(${lerp(0, 5 - t * 10, o)}deg) scale(${lerp(0.82, 1, o)})`;
+      frame.current!.style.transform = `perspective(1600px) translate3d(0,${lerp(16, 0, o)}vh,0) rotateX(${lerp(30, 0, o)}deg) rotateY(${lerp(0, 5 - t * 10, o)}deg) scale(${lerp(0.82, 1, o)})`;
       title.current!.style.setProperty("--ts", lerp(60, innerWidth < 960 ? 66 : innerHeight < 740 ? 108 : 85, o).toFixed(1) + "%");
       phone.current!.style.opacity = t > 0.7 ? "1" : "0"; phone.current!.style.transform = `translate3d(0,${lerp(130, 0, clamp((t - 0.72) / 0.16))}%,0) rotate(${lerp(18, 5, clamp((t - 0.72) / 0.2))}deg)`;
     });
   }, [sec]);
   return (
-    <div ref={sec} className="relative h-[380vh] bg-rani text-malai">
+    <div ref={sec} className="relative h-[300vh] bg-rani text-malai">
       <div className="flag">
         <h3 ref={title} className="d flag-name" style={{ fontStretch: "var(--ts, 60%)" }}>UPSC Radio</h3>
         <div className="flag-grid">
@@ -96,7 +96,7 @@ export default function Work({ open }: { open: Open }) {
   const go = useCallback((i: number) => {
     if (i < 0 || i > last) return;
     const top = (el: HTMLElement) => el.getBoundingClientRect().top + scrollY, r = row.current!; play(i * 2, 0.1);
-    if (i === 0) return scrollTo({ top: top(flag.current!) + (flag.current!.offsetHeight - innerHeight) * 0.17 });
+    if (i === 0) return scrollTo({ top: top(flag.current!) + (flag.current!.offsetHeight - innerHeight) * 0.03 });
     if (wide()) return scrollTo({ top: top(r) + ((i - 1) / (last - 1)) * (r.offsetHeight - innerHeight) });
     const t = track.current!, there = Math.abs(r.getBoundingClientRect().top) < innerHeight * 0.5;
     scrollTo({ top: top(r) + r.offsetHeight - innerHeight + 60 });
@@ -133,8 +133,8 @@ export default function Work({ open }: { open: Open }) {
 
   return (
     <section id="work" className="relative">
-      <div className="relative bg-malai pb-[clamp(120px,15vw,240px)] pt-[clamp(80px,9vw,140px)]">
-        <div className="wrap grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="relative bg-malai pb-(--out) pt-(--air)">
+        <div className="wrap grid items-end gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Rise className="d h2">Websites with somewhere to go</Rise>
           <p className="max-w-[26rem] text-[19px] lg:pb-3">Here are all four. Press one to jump to it, or keep scrolling to see them one by one.</p>
         </div>
@@ -150,7 +150,7 @@ export default function Work({ open }: { open: Open }) {
       </div>
       <div className="relative">
         <Flagship sec={flag} open={open} />
-        <div ref={row} data-gallery className="relative bg-jamun lg:h-[280vh]">
+        <div ref={row} data-gallery className="relative bg-jamun lg:h-[240vh]">
           <div className="overflow-clip lg:sticky lg:top-0 lg:h-[calc(100svh-var(--bar))]">
             <div ref={track} className="sites-row">
               {side.map((p, i) => <div key={p.slug} className="site-slot" onFocus={e => { if (e.target.matches(":focus-visible") && now.current !== i + 1) go(i + 1); }}><Panel p={p} open={open} here={at === i + 1} bring={() => go(i + 1)} /></div>)}

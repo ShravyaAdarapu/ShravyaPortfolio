@@ -36,7 +36,7 @@ function Crowd() {
     const stop = reduced() ? () => {} : loopWhileVisible(c, draw);
     return () => { stop(); removeEventListener("resize", rs); c.removeEventListener("pointermove", mv); c.removeEventListener("pointerleave", lv); };
   }, []);
-  return <canvas ref={cv} role="img" aria-label="A crowd of 150 small figures" className="block h-[340px] w-full lg:h-[430px]" />;
+  return <canvas ref={cv} role="img" aria-label="A crowd of 150 small figures" className="block h-[300px] w-full lg:h-[360px]" />;
 }
 
 function Path() {
@@ -59,17 +59,17 @@ function Path() {
       </svg>
       <ol className="border-l-[12px] border-rani pl-6 lg:border-0 lg:pl-0">
         {journey.map((j, i) => (
-          <li key={j.title} className={`stop grid py-8 lg:h-[clamp(360px,31vw,480px)] lg:grid-cols-2 lg:items-center lg:gap-[290px] lg:py-0`}>
+          <li key={j.title} className={`stop grid py-5 lg:h-[clamp(300px,24.5vw,410px)] lg:grid-cols-2 lg:items-center lg:gap-[290px] lg:py-0`}>
             <div className={i % 2 ? "lg:col-start-2 lg:row-start-1" : "lg:text-right"}>
               <h3 className="d text-[clamp(2.3rem,5vw,4.9rem)]">{j.title}</h3>
-              <p className="mt-3 text-[20px] font-semibold">{j.where}</p>
+              <p className="mt-2 text-[20px] font-semibold">{j.where}</p>
               <p className={`mt-1 max-w-[27rem] text-[18px] ${i % 2 ? "" : "lg:ml-auto"}`}>{j.text}</p>
             </div>
-            <div className={`stop-pic mt-6 lg:mt-0 lg:row-start-1 ${i % 2 ? "lg:col-start-1" : "lg:col-start-2"}`}>
+            <div className={`stop-pic mt-4 lg:mt-0 lg:row-start-1 ${i % 2 ? "lg:col-start-1" : "lg:col-start-2"}`}>
               {j.photo
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={asset(j.photo.src)} alt={j.photo.alt} loading="lazy" decoding="async" className={`max-h-[380px] w-full rounded-[14px] object-cover lg:h-[clamp(290px,25vw,390px)] lg:max-h-none ${i % 2 ? "lg:-rotate-2" : "lg:rotate-2"}`} />
-                : j.art && <Art name={j.art} className="h-[200px] w-full lg:h-[clamp(240px,20vw,320px)]" />}
+                ? <img src={asset(j.photo.src)} alt={j.photo.alt} loading="lazy" decoding="async" className={`max-h-[300px] w-full rounded-[14px] object-cover lg:h-[clamp(250px,20.5vw,345px)] lg:max-h-none ${i % 2 ? "lg:-rotate-2" : "lg:rotate-2"}`} />
+                : j.art && <Art name={j.art} className="h-[170px] w-full lg:h-[clamp(210px,18vw,290px)]" />}
             </div>
           </li>
         ))}
@@ -81,13 +81,13 @@ function Path() {
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative overflow-clip bg-genda pb-[clamp(110px,15vw,240px)] pt-[clamp(80px,9vw,140px)]">
-      <div className="wrap grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <section id="journey" className="relative overflow-clip bg-genda pb-(--out) pt-(--air)">
+      <div className="wrap grid items-end gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Rise className="d h2">About 150 people, one plan</Rise>
         <p className="max-w-[28rem] text-[19px] lg:pb-3">As Vice Chairperson of the CVR Technical CSE Club, I helped lead and coordinate a team of roughly this size. Walk through them, they will make room.</p>
       </div>
-      <div className="mt-10 px-3 lg:px-10"><Crowd /></div>
-      <div className="wrap mt-24 lg:mt-32"><Path /></div>
+      <div className="mt-5 px-3 lg:px-10"><Crowd /></div>
+      <div className="wrap mt-(--gap)"><Path /></div>
       <Seam color="lilac" />
     </section>
   );

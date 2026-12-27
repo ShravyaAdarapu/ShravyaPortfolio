@@ -33,7 +33,7 @@ function Wave({ v }: { v: number[] }) {
     const still = reduced(); const stop = loopWhileVisible(c, t => draw(still ? 0 : t));
     return () => { stop(); removeEventListener("resize", rs); };
   }, []);
-  return <canvas ref={cv} aria-hidden className="block h-[240px] w-full lg:h-[340px]" />;
+  return <canvas ref={cv} aria-hidden className="block h-[170px] w-full lg:h-[250px]" />;
 }
 
 /** Photo prints scattered on the table. Pick one up and move it. */
@@ -48,7 +48,7 @@ function Prints() {
     el.addEventListener("pointermove", move); el.addEventListener("pointerup", drop, { once: true }); el.addEventListener("pointercancel", drop, { once: true });
   };
   return (
-    <div className="prints relative z-[4] mt-24 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-8 lg:mt-36 lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0" tabIndex={0} role="group" aria-label="Photos of Shravya at work">
+    <div className="prints relative z-[4] mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-6 lg:mt-6 lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0" tabIndex={0} role="group" aria-label="Photos of Shravya at work">
       {site.prints.map((p, i) => (
         <figure key={p.src} data-cursor="Drag me" onPointerDown={lift} className="print w-[66vw] max-w-[290px] flex-none snap-center select-none bg-malai p-3 lg:w-[23vw] lg:max-w-[370px]" style={{ rotate: `${[-5, 3, -2, 6][i % 4]}deg` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,14 +64,14 @@ export default function Mix() {
   const [v, set] = useState(START);
   const nudge = (i: number, n: number) => set(o => { if (Math.floor(o[i] / 13) !== Math.floor(n / 13)) play(i + Math.floor(n / 34), 0.1); return o.map((x, k) => (k === i ? n : x)); });
   return (
-    <section id="mix" className="relative overflow-clip bg-lilac pb-[clamp(120px,16vw,260px)] pt-[clamp(80px,9vw,140px)]">
-      <div className="wrap grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <section id="mix" className="relative overflow-clip bg-lilac pb-(--out) pt-(--air)">
+      <div className="wrap grid items-end gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Rise className="d h2">Mix your own Shravya</Rise>
         <p className="max-w-[27rem] text-[19px] lg:pb-3">Every project needs a different balance of me. Move the sliders and find out what I would be doing right now.</p>
       </div>
       <Wave v={v} />
-      <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <p aria-live="polite" className="d min-h-[4.2em] text-[clamp(1.9rem,4.3vw,4.1rem)] lg:min-h-[4em]">{sentence(v)}</p>
+      <div className="wrap grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <p aria-live="polite" className="d min-h-[3.9em] text-[clamp(1.9rem,4.3vw,4.1rem)] lg:min-h-0">{sentence(v)}</p>
         <div>
           <div className="grid gap-x-10 gap-y-1 sm:grid-cols-2">
             {mixer.map((m, i) => (

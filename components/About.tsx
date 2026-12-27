@@ -138,8 +138,8 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-clip bg-malai">
       <Misfit />
-      <div className="wide pt-[clamp(84px,10vw,170px)]"><Story /></div>
-      <div className="wide pt-[clamp(84px,10vw,170px)]"><h3 className="d h3">What you can count on me for</h3></div>
+      <div className="wide pt-(--gap)"><Story /></div>
+      <div className="wide pt-(--gap)"><h3 className="d h3">What you can count on me for</h3></div>
       <Levels />
       <Seam color="blush" />
     </section>

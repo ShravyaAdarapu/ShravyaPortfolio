@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
-import { byEmail, byWhatsApp } from "@/lib/post";
+import { byEmail, byGmail, byWhatsApp } from "@/lib/post";
 import { asset } from "@/lib/util";
 import { play } from "@/lib/sound";
 import { Rise } from "./bits";
 import Letter from "./Letter";
+import { Copy } from "./Mail";
 import Signature from "./Signature";
 import { useToys } from "./Toys";
 
@@ -19,6 +20,9 @@ const ways = [
   { on: linkedin, name: "LinkedIn", toy: "card", bg: "lilac", wide: 92, href: linkedin, at: linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, ""), does: "Opens my profile in a new tab.", out: true },
   { on: instagram, name: "Instagram", toy: "camera", bg: "blush", wide: 74, href: `https://www.instagram.com/${instagram}/`, at: `@${instagram}`, does: "Opens my profile in a new tab.", out: true },
 ].filter(w => w.on);
+/** On a computer many people have no mail app, so there Email opens Gmail in a new tab. A phone opens its own mail app. */
+const useDesk = () => { const [d, set] = useState(false); useEffect(() => set(matchMedia("(hover: hover) and (pointer: fine)").matches), []); return d; };
+const to = (w: (typeof ways)[number], desk: boolean) => { const g = w.name === "Email" && desk; return { href: g ? byGmail() : w.href, ...((w.out || g) && { target: "_blank", rel: "noreferrer" }) }; };
 
 function Brew() {
   const ref = useRef<HTMLDivElement>(null);
@@ -41,20 +45,16 @@ function Brew() {
 
 /** Four rooms that trade space with each other. Point at one and it grows, while its toy wakes up. */
 function Ways() {
-  const ref = useRef<HTMLDivElement>(null), [note, say] = useState(""); useToys(ref);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(email); say("Copied"); play(5); } catch { say("Press and hold to copy it"); }
-    setTimeout(() => say(""), 2600);
-  };
+  const ref = useRef<HTMLDivElement>(null), desk = useDesk(); useToys(ref);
   return (
     <div ref={ref} className="ways" data-n={ways.length}>
       {ways.map((w, i) => (
         <article key={w.name} data-way className="way" style={{ background: `var(--color-${w.bg})`, ["--wide" as string]: w.wide + "%" }} onPointerEnter={e => { if (e.pointerType === "mouse") play(i * 2, 0.1); }}>
           <div className="way-words">
-            <h3><a className="d way-name" href={w.href} {...(w.out && { target: "_blank", rel: "noreferrer" })}>{w.name}</a></h3>
+            <h3><a className="d way-name" {...to(w, desk)}>{w.name}</a></h3>
             <p className="way-at">{w.at}</p>
             <p className="way-does">{w.does}</p>
-            {w.name === "Email" && <button className="way-copy" onClick={copy}><span role="status">{note || "Copy the address"}</span></button>}
+            {w.name === "Email" && <div className="way-more">{desk && <a className="way-copy" href={byEmail()}>Open my mail app</a>}<Copy className="way-copy" /></div>}
           </div>
           <div aria-hidden className="way-toy">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,6 +71,7 @@ function Ways() {
 }
 
 export default function Contact() {
+  const desk = useDesk();
   return (
     <section id="contact" className="relative overflow-clip bg-rani text-malai">
       <Brew />
@@ -84,7 +85,7 @@ export default function Contact() {
           <Signature className="foot-sign" line="var(--color-rani)" />
           <div>
             <p className="d h3">Thank you for tuning in.</p>
-            <ul>{ways.map(w => <li key={w.name}><a className="link" href={w.href} {...(w.out && { target: "_blank", rel: "noreferrer" })}>{w.name}</a></li>)}<li><a className="link" href="#top">Back to the start</a></li></ul>
+            <ul>{ways.map(w => <li key={w.name}><a className="link" {...to(w, desk)}>{w.name}</a></li>)}<li><a className="link" href="#top">Back to the start</a></li></ul>
           </div>
         </div>
       </footer>

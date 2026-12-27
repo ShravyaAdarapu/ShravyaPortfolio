@@ -20,7 +20,7 @@ To undo an update, run `git revert <commit>` and push.
 
 ## The letter in Contact
 
-Letters are delivered to `site.contact.email` by [FormSubmit](https://formsubmit.co). It needs one click, once: send yourself a letter from the live site, then press Activate in the email that arrives. Until then visitors are told their letter did not go through and are offered email or WhatsApp with their words already filled in. If the site moves to a new address, FormSubmit may ask for that click again.
+Letters are delivered to `site.contact.email` by [FormSubmit](https://formsubmit.co). It needs one click, once: send yourself a letter from the live site, then press Activate in the email that arrives. Until then FormSubmit holds the letters, the page says so, and visitors are offered their own email with their words already filled in. Waiting letters are delivered once you activate. If the site moves to a new address, FormSubmit may ask for that click again.
 
 Photos live in `public/photos`. To swap one, replace the file or change its path in `lib/content.ts`.
 

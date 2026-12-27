@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { purposes, site } from "@/lib/content";
-import { blank, byEmail, byWhatsApp, check, post, type Letter as Note, type Problems } from "@/lib/post";
+import { blank, byWhatsApp, check, post, type Letter as Note, type Problems } from "@/lib/post";
 import { asset, reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
+import Mail from "./Mail";
 import Signature from "./Signature";
 
 const Wing = ({ side }: { side: "l" | "r" }) => (
@@ -14,7 +15,7 @@ const Wing = ({ side }: { side: "l" | "r" }) => (
 
 /** A letter with a few gaps to fill in. It slides into its envelope, gets sealed, and flies off once it has really been delivered. */
 export default function Letter() {
-  const [l, set] = useState<Note>(blank), [bad, setBad] = useState<Problems>({}), [stage, setStage] = useState<"write" | "sending" | "sent">("write"), [failed, setFailed] = useState(false), [today, setToday] = useState("");
+  const [l, set] = useState<Note>(blank), [bad, setBad] = useState<Problems>({}), [stage, setStage] = useState<"write" | "sending" | "sent">("write"), [failed, setFailed] = useState<"" | "asleep" | "lost">(""), id = useId(), [today, setToday] = useState("");
   const wrap = useRef<HTMLDivElement>(null), form = useRef<HTMLFormElement>(null), trap = useRef<HTMLInputElement>(null), done = useRef<HTMLHeadingElement>(null), oops = useRef<HTMLDivElement>(null);
   const shut = useRef<gsap.core.Timeline | null>(null), wait = useRef<gsap.core.Tween | null>(null);
   const kind = purposes.find(p => p.name === l.purpose);
@@ -69,18 +70,19 @@ export default function Letter() {
 
   const send = async (e: FormEvent) => {
     e.preventDefault(); if (stage !== "write") return;
-    const p = check(l), first = (Object.keys(blank) as (keyof Note)[]).find(k => p[k]); setBad(p); setFailed(false);
+    const p = check(l), first = (Object.keys(blank) as (keyof Note)[]).find(k => p[k]); setBad(p); setFailed("");
     if (first) {
       if (!reduced()) form.current!.querySelector(".seal")!.animate({ translate: ["0 0", "-9px 0", "8px 0", "-5px 0", "0 0"] }, { duration: 360 });
       form.current!.querySelector<HTMLElement>(`[name="${first}"]`)!.focus(); return;
     }
     setStage("sending"); play(3);
-    const [ok] = await Promise.all([post(l, trap.current!.value), seal()]);
-    if (ok) { await fly(); setStage("sent"); } else { await unseal(); setStage("write"); setFailed(true); }
+    // the mail leaves the moment the seal is pressed, the envelope closes around it meanwhile
+    const [fate] = await Promise.all([post(l, trap.current!.value), seal()]);
+    if (fate === "sent") { await fly(); setStage("sent"); } else { await unseal(); setStage("write"); setFailed(fate); }
   };
 
-  const error = (k: keyof Note) => <span id={`${k}-problem`} role="alert" className="problem">{bad[k]}</span>;
-  const tie = (k: keyof Note) => ({ name: k, "aria-invalid": bad[k] ? true : undefined, "aria-describedby": bad[k] ? `${k}-problem` : undefined });
+  const error = (k: keyof Note) => <span id={`${id}-${k}`} role="alert" className="problem">{bad[k]}</span>;
+  const tie = (k: keyof Note) => ({ name: k, "aria-invalid": bad[k] ? true : undefined, "aria-describedby": bad[k] ? `${id}-${k}` : undefined });
   return (
     <div ref={wrap} className="post-wrap">
       <form ref={form} noValidate method="post" onSubmit={send} className="post" data-stage={stage} aria-label="Write to Shravya">
@@ -95,20 +97,22 @@ export default function Letter() {
               </div>
             </div>
             <p className="d paper-hi">Hi Shravya,</p>
-            <div className="paper-row"><label htmlFor="l-name">my name is</label><input id="l-name" {...tie("name")} value={l.name} onChange={e => put("name", e.target.value)} onBlur={() => leave("name")} autoComplete="name" maxLength={80} placeholder="your name" className="ink" />{error("name")}</div>
-            <fieldset aria-describedby={bad.purpose ? "purpose-problem" : undefined}>
+            <div className="paper-row"><label htmlFor={`${id}in-name`}>my name is</label><input id={`${id}in-name`} {...tie("name")} value={l.name} onChange={e => put("name", e.target.value)} onBlur={() => leave("name")} autoComplete="name" maxLength={80} placeholder="your name" className="ink" />{error("name")}</div>
+            <fieldset aria-describedby={bad.purpose ? `${id}-purpose` : undefined}>
               <legend>and I am writing about</legend>
               <div className="kinds">{purposes.map((p, i) => <label key={p.name}><input type="radio" {...tie("purpose")} value={p.name} checked={l.purpose === p.name} onChange={() => { put("purpose", p.name); play(i); }} /><span>{p.name}</span></label>)}</div>
               {error("purpose")}
             </fieldset>
-            <label htmlFor="l-message">Here is what I have in mind.</label>
-            <textarea id="l-message" {...tie("message")} value={l.message} onChange={e => put("message", e.target.value)} onBlur={() => leave("message")} rows={4} maxLength={4000} placeholder={kind?.ask ?? "Tell me everything. Rough ideas are welcome."} className="ink" />{error("message")}
-            <div className="paper-row"><label htmlFor="l-email">You can write back to me at</label><input id="l-email" {...tie("email")} type="email" inputMode="email" value={l.email} onChange={e => put("email", e.target.value)} onBlur={() => leave("email")} autoComplete="email" maxLength={120} placeholder="your email" className="ink" />{error("email")}</div>
+            <label htmlFor={`${id}in-message`}>Here is what I have in mind.</label>
+            <textarea id={`${id}in-message`} {...tie("message")} value={l.message} onChange={e => put("message", e.target.value)} onBlur={() => leave("message")} rows={4} maxLength={4000} placeholder={kind?.ask ?? "Tell me everything. Rough ideas are welcome."} className="ink" />{error("message")}
+            <div className="paper-row"><label htmlFor={`${id}in-email`}>You can write back to me at</label><input id={`${id}in-email`} {...tie("email")} type="email" inputMode="email" value={l.email} onChange={e => put("email", e.target.value)} onBlur={() => leave("email")} autoComplete="email" maxLength={120} placeholder="your email" className="ink" />{error("email")}</div>
             <input ref={trap} type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="trap" />
             {failed && (
               <div ref={oops} tabIndex={-1} role="alert" className="oops">
-                <p><b>That did not go through.</b> Your letter is still here, exactly as you wrote it. Try sealing it again, or send the same words another way.</p>
-                <div className="flex flex-wrap gap-3"><a className="btn btn-dark" href={byEmail(l)}>Send it by email</a>{site.contact.whatsapp && <a className="btn btn-dark" href={byWhatsApp(l)} target="_blank" rel="noreferrer">Send it on WhatsApp</a>}</div>
+                {failed === "asleep"
+                  ? <><p><b>Your letter is waiting at the letterbox.</b> It opens once Shravya presses Activate in the email that FormSubmit has just sent to {site.contact.email}. If that is you, check your inbox and your spam folder. You do it only once, and the letters that are waiting come with it.</p><p>Not Shravya? Send the same words by email and they reach her now.</p></>
+                  : <p><b>That did not go through.</b> Your letter is still here, exactly as you wrote it. Try sealing it again, or send the same words another way.</p>}
+                <Mail l={l}>{site.contact.whatsapp && <a className="btn btn-dark" href={byWhatsApp(l)} target="_blank" rel="noreferrer">Send it on WhatsApp</a>}</Mail>
               </div>
             )}
           </div>

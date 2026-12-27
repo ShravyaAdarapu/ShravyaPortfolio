@@ -17,12 +17,16 @@ export function check(l: Letter): Problems {
 
 const enc = encodeURIComponent;
 const asText = (l: Letter) => `Hi Shravya,\n\nMy name is ${l.name.trim()}. I am writing about: ${l.purpose}.\n\n${l.message.trim()}\n\nYou can write back to me at ${l.email.trim()}.`;
-/** Links that carry the whole letter with them, for when the form cannot reach its service. */
-export const byEmail = (l?: Letter) => `mailto:${site.contact.email}?subject=${enc(l ? `${l.purpose}, from ${l.name.trim()}` : "Hello Shravya")}&body=${enc(l ? asText(l) : "Hi Shravya,\n\n")}`;
+const about = (l?: Letter) => l ? `${l.purpose}, from ${l.name.trim()}` : "Hello Shravya", inside = (l?: Letter) => l ? asText(l) : "Hi Shravya,\n\n";
+/** Links straight to a new email, already addressed. Given a letter, they carry every word of it. */
+export const byEmail = (l?: Letter) => `mailto:${site.contact.email}?subject=${enc(about(l))}&body=${enc(inside(l))}`;
+export const byGmail = (l?: Letter) => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(site.contact.email)}&su=${enc(about(l))}&body=${enc(inside(l))}`;
 export const byWhatsApp = (l?: Letter) => `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=${enc(l ? asText(l) : "Hi Shravya, I just came across your website.")}`;
 
-/** Delivers a letter to her inbox through FormSubmit. True only when the service confirms it. `trap` is the hidden field that only bots fill in. */
-export async function post(l: Letter, trap = ""): Promise<boolean> {
+/** sent: the service confirmed it. asleep: it holds the letter until she presses Activate, once, in the email it sends her. lost: it never got there. */
+export type Fate = "sent" | "asleep" | "lost";
+/** Delivers a letter to her inbox through FormSubmit. `trap` is the hidden field that only bots fill in. */
+export async function post(l: Letter, trap = ""): Promise<Fate> {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${site.contact.email}`, {
@@ -30,6 +34,7 @@ export async function post(l: Letter, trap = ""): Promise<boolean> {
       body: JSON.stringify({ name: l.name.trim(), email: l.email.trim(), about: l.purpose, message: l.message.trim(), _subject: `${l.purpose}, from ${l.name.trim()}`, _template: "table", _captcha: "false", _honey: trap }),
     });
     const data = await res.json();
-    return res.ok && String(data.success) === "true";
-  } catch { return false; } finally { clearTimeout(timer); }
+    if (res.ok && String(data.success) === "true") return "sent";
+    return /activat/i.test(String(data.message)) ? "asleep" : "lost";
+  } catch { return "lost"; } finally { clearTimeout(timer); }
 }
