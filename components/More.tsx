@@ -31,7 +31,7 @@ export function Programmes() {
         })}
       </div>
       {site.photos.behindTheScenes && (
-        <div className="wrap mt-20"><div className="aspect-[16/8] overflow-clip rounded-[14px]"><Drift by={-80} className="h-[120%]">
+        <div className="wrap mt-20"><div className="relative aspect-[4/3] overflow-clip rounded-[14px] lg:aspect-[16/8]"><Drift by={-50} className="absolute inset-x-0 -top-[14%] h-[128%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(site.photos.behindTheScenes)} alt={site.photos.behindTheScenesAlt} loading="lazy" className="h-full w-full object-cover" />
         </Drift></div></div>

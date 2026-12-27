@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { mixer } from "@/lib/content";
-import { loopWhileVisible, reduced } from "@/lib/util";
+import { mixer, site } from "@/lib/content";
+import { asset, loopWhileVisible, reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
 import { Rise, Seam } from "./bits";
 
@@ -36,6 +36,30 @@ function Wave({ v }: { v: number[] }) {
   return <canvas ref={cv} aria-hidden className="block h-[240px] w-full lg:h-[340px]" />;
 }
 
+/** Photo prints scattered on the table. Pick one up and move it. */
+function Prints() {
+  const top = useRef(1);
+  const lift = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || e.button) return;
+    const el = e.currentTarget, x0 = e.clientX - +(el.dataset.x ?? 0), y0 = e.clientY - +(el.dataset.y ?? 0);
+    el.setPointerCapture(e.pointerId); el.style.zIndex = String(++top.current); el.classList.add("held"); play(top.current, 0.08);
+    const move = (m: PointerEvent) => { const x = m.clientX - x0, y = m.clientY - y0; el.dataset.x = String(x); el.dataset.y = String(y); el.style.translate = `${x}px ${y}px`; };
+    const drop = () => { el.classList.remove("held"); el.removeEventListener("pointermove", move); };
+    el.addEventListener("pointermove", move); el.addEventListener("pointerup", drop, { once: true }); el.addEventListener("pointercancel", drop, { once: true });
+  };
+  return (
+    <div className="prints relative z-[4] mt-24 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-8 lg:mt-36 lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0" tabIndex={0} role="group" aria-label="Photos of Shravya at work">
+      {site.prints.map((p, i) => (
+        <figure key={p.src} onPointerDown={lift} className="print w-[66vw] max-w-[290px] flex-none snap-center select-none bg-malai p-3 lg:w-[23vw] lg:max-w-[370px]" style={{ rotate: `${[-5, 3, -2, 6][i % 4]}deg` }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(p.src)} width={p.w} height={p.h} alt={p.alt} loading="lazy" draggable={false} className="aspect-[5/6] w-full object-cover" />
+          <figcaption className="d pb-1 pt-3 text-[20px] lg:text-[23px]">{p.note}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export default function Mix() {
   const [v, set] = useState(START);
   const nudge = (i: number, n: number) => set(o => { if (Math.floor(o[i] / 13) !== Math.floor(n / 13)) play(i + Math.floor(n / 34), 0.1); return o.map((x, k) => (k === i ? n : x)); });
@@ -62,6 +86,7 @@ export default function Mix() {
           </div>
         </div>
       </div>
+      <Prints />
       <Seam color="rani" />
     </section>
   );

@@ -8,9 +8,20 @@ export const site = {
   description:
     "Shravya Adarapu works across digital growth, creative strategy, technology, content, brand communication and operations. See her website projects, content work and data engineering.",
   /** Fill these in and the contact section switches them on. */
-  contact: { email: "", linkedin: "", instagram: "", phone: "" },
+  contact: { email: "shravyaadarapu4@gmail.com", linkedin: "https://www.linkedin.com/in/shravya-adarapu/", instagram: "", phone: "" },
   /** Drop photos in public/photos and set the path here, for example "photos/portrait.webp". */
-  photos: { portrait: "", portraitAlt: "Portrait of Shravya Adarapu", behindTheScenes: "", behindTheScenesAlt: "Shravya at a shoot" },
+  photos: {
+    portrait: "photos/portrait.webp", portraitAlt: "Shravya Adarapu smiling on a blue bench beside pink bougainvillea",
+    behindTheScenes: "photos/interview.webp", behindTheScenesAlt: "Shravya on a green stool with her notes, interviewing a guest on a terrace while a camera records",
+    contact: "photos/listening.webp", contactAlt: "Shravya in a pink kurta, holding a small microphone",
+  },
+  /** Loose prints on the Off air table. Visitors can drag them around. */
+  prints: [
+    { src: "photos/camera.webp", w: 800, h: 941, alt: "Shravya looking through a camera viewfinder", note: "Looking for the shot" },
+    { src: "photos/stage.webp", w: 729, h: 832, alt: "Shravya speaking into a handheld microphone", note: "Mic check" },
+    { src: "photos/shooting.webp", w: 816, h: 704, alt: "Shravya framing a photo at a college event", note: "One more, just in case" },
+    { src: "photos/podium.webp", w: 720, h: 820, alt: "Shravya speaking at a college podium", note: "Notes, then no notes" },
+  ],
 };
 
 export const stations = [
@@ -155,12 +166,12 @@ export const education = [
   { mark: "90%", unit: "", what: "ICSE", where: "Johnson Grammar School" },
 ];
 
-export const journey = [
-  { title: "Vice Chairperson", where: "CVR Technical CSE Club", text: "Leading and coordinating a team of about 150 members through college initiatives." },
-  { title: "5+ technical events", where: "Organised and coordinated", text: "Technical events for students, planned and seen through with the club." },
-  { title: "Ciencia", where: "Large scale college events", text: "Bigger crowds, more moving parts, and many teams to keep in step." },
-  { title: "10 clients", where: "Freelance", text: "Independent projects, working directly with each client." },
-  { title: "Kathanika Media", where: "Content, clients and coordination", text: "Doctors, founders and educators, and the teams who film them." },
+export const journey: { title: string; where: string; text: string; photo?: { src: string; alt: string }; art?: string }[] = [
+  { title: "Vice Chairperson", where: "CVR Technical CSE Club", text: "Leading and coordinating a team of about 150 members through college initiatives.", photo: { src: "photos/club.webp", alt: "Shravya at a CVR CSE event, wearing her club lanyard" } },
+  { title: "5+ technical events", where: "Organised and coordinated", text: "Technical events for students, planned and seen through with the club.", photo: { src: "photos/planning.webp", alt: "Shravya and fellow students planning an event around a laptop" } },
+  { title: "Ciencia", where: "Large scale college events", text: "Bigger crowds, more moving parts, and many teams to keep in step.", photo: { src: "photos/ciencia.webp", alt: "Shravya speaking at the podium at a CVR College event" } },
+  { title: "10 clients", where: "Freelance", text: "Independent projects, working directly with each client.", art: "laptop" },
+  { title: "Kathanika Media", where: "Content, clients and coordination", text: "Doctors, founders and educators, and the teams who film them.", art: "clapper" },
 ];
 
 /** The mixing desk. Sentences are built from the loudest two faders. */

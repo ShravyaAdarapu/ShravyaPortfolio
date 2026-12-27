@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { journey } from "@/lib/content";
-import { clamp, loopWhileVisible, reduced } from "@/lib/util";
-import { Rise, Seam } from "./bits";
+import { asset, clamp, loopWhileVisible, reduced } from "@/lib/util";
+import { Art, Rise, Seam } from "./bits";
 
 /** 150 people, drawn one by one. They wander in, find their places, and step aside for your cursor. */
 function Crowd() {
@@ -59,16 +59,22 @@ function Path() {
       </svg>
       <ol className="border-l-[12px] border-rani pl-6 lg:border-0 lg:pl-0">
         {journey.map((j, i) => (
-          <li key={j.title} className={`stop grid py-8 lg:h-[clamp(260px,24vw,340px)] lg:grid-cols-2 lg:content-center lg:gap-[290px] lg:py-0`}>
-            <div className={i % 2 ? "lg:col-start-2" : "lg:text-right"}>
+          <li key={j.title} className={`stop grid py-8 lg:h-[clamp(360px,31vw,480px)] lg:grid-cols-2 lg:items-center lg:gap-[290px] lg:py-0`}>
+            <div className={i % 2 ? "lg:col-start-2 lg:row-start-1" : "lg:text-right"}>
               <h3 className="d text-[clamp(2.3rem,5vw,4.9rem)]">{j.title}</h3>
               <p className="mt-3 text-[20px] font-semibold">{j.where}</p>
               <p className={`mt-1 max-w-[27rem] text-[18px] ${i % 2 ? "" : "lg:ml-auto"}`}>{j.text}</p>
             </div>
+            <div className={`stop-pic mt-6 lg:mt-0 lg:row-start-1 ${i % 2 ? "lg:col-start-1" : "lg:col-start-2"}`}>
+              {j.photo
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img src={asset(j.photo.src)} alt={j.photo.alt} loading="lazy" decoding="async" className={`max-h-[380px] w-full rounded-[14px] object-cover lg:h-[clamp(290px,25vw,390px)] lg:max-h-none ${i % 2 ? "lg:-rotate-2" : "lg:rotate-2"}`} />
+                : j.art && <Art name={j.art} className="h-[200px] w-full lg:h-[clamp(240px,20vw,320px)]" />}
+            </div>
           </li>
         ))}
       </ol>
-      <style>{`@media (min-width:60rem) and (prefers-reduced-motion:no-preference){.stop h3{font-stretch:50%;transition:font-stretch .9s cubic-bezier(.2,1.5,.4,1)}.stop[data-on] h3{font-stretch:84%}}`}</style>
+      <style>{`@media (min-width:60rem) and (prefers-reduced-motion:no-preference){.stop h3{font-stretch:50%;transition:font-stretch .9s cubic-bezier(.2,1.5,.4,1)}.stop[data-on] h3{font-stretch:84%}.stop-pic{clip-path:inset(-8% 100% -8% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}.stop:nth-child(even) .stop-pic{clip-path:inset(-8% 0 -8% 100%)}.stop[data-on] .stop-pic{clip-path:inset(-8% -8% -8% -8%)!important}}`}</style>
     </div>
   );
 }
