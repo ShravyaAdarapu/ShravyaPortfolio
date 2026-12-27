@@ -38,7 +38,7 @@ function Flagship({ sec, open }: { sec: RefObject<HTMLDivElement | null>; open: 
               <Browser url={p.url}>
                 <div ref={view} className="flag-view">
                   <div ref={long} className="will-change-transform"><Pic shot={p.shots[0]} /></div>
-                  <div className="absolute inset-0 bg-white transition-[clip-path] duration-700 ease-in-out" style={{ clipPath: step === 3 ? "inset(0 0 0 0)" : "inset(100% 0 0 0)" }}><Pic shot={p.shots[1]} /></div>
+                  <div className="absolute inset-0 bg-white transition-[clip-path] duration-700 ease-in-out" style={{ clipPath: step === 3 ? "inset(0 0 0 0)" : "inset(100% 0 0 0)" }}><Pic shot={p.shots[1]} eager={step > 0} /></div>
                 </div>
               </Browser>
             </div>
@@ -108,6 +108,8 @@ export default function Work({ open }: { open: Open }) {
     const t = track.current!, r = row.current!, b = bar.current!, par = [...t.querySelectorAll<HTMLElement>("[data-par]")]; let queued = false;
     const run = () => {
       queued = false;
+      // the arrows wait until the first website is really here
+      b.toggleAttribute("data-away", flag.current!.getBoundingClientRect().top > innerHeight * 0.5);
       // how far the row has come up to the place where it rests, just above the bar
       const box = r.getBoundingClientRect(), big = wide(), come = clamp(1 - (box.top - Math.max(0, innerHeight - 60 - box.height) - 30) / (innerHeight * 0.6)); let x = come;
       if (big) { // each website rests for a while, then gives way to the next
@@ -134,10 +136,10 @@ export default function Work({ open }: { open: Open }) {
 
   return (
     <section id="work" className="relative">
-      <div className="relative bg-malai pb-(--out) pt-(--air)">
+      <div className="shelf-room relative bg-malai pb-(--out) pt-(--air)">
         <div className="wrap grid items-end gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Rise className="d h2">Pull one off the shelf</Rise>
-          <p className="max-w-[27rem] text-[19px] lg:pb-3">Four websites and three apps. Press a book to turn it around, or keep scrolling to meet them one by one.</p>
+          <p className="max-w-[27rem] text-pretty text-[19px] lg:pb-3">Four websites and three apps. Press a book to turn it around, or keep scrolling to meet them one by one.</p>
         </div>
         <Books go={slug => { const i = projects.findIndex(p => p.slug === slug); if (i >= 0) go(i); else document.getElementById(`app-${slug}`)?.scrollIntoView(); }} />
         <Seam color="rani" />

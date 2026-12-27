@@ -14,9 +14,9 @@ const BOOKS: Book[] = [
 /** How tall and how thick each book is, so the row looks collected rather than printed. */
 const TALL = [1, 0.92, 0.97, 0.88, 0.95, 1, 0.9], THICK = [1.12, 0.9, 1.06, 0.94, 0.9, 1, 1.1];
 
-const Cover = ({ b }: { b: Book }) => (
+const Cover = ({ b, near }: { b: Book; near: boolean }) => (
   <span className="book-art">
-    {b.shot ? <Pic shot={b.shot} wide="36vw" />
+    {b.shot ? <Pic shot={b.shot} wide="36vw" eager={near} />
       : b.slug === "prepwise" ? <Coach />
       : b.slug === "travel-advisor" ? <><Town /><Pin /></>
       : <span className="book-slips">{["₹30", "₹460", "₹96,000", "₹150"].map((s, i) => <i key={s} data-odd={i === 2 || undefined}>{s}</i>)}</span>}
@@ -25,11 +25,14 @@ const Cover = ({ b }: { b: Book }) => (
 
 /** Her projects as books on a shelf. Press a spine and the book comes out and turns to show its cover. Press the cover to go to the project. */
 export default function Books({ go }: { go: (slug: string) => void }) {
-  const [open, set] = useState(-1), ref = useRef<HTMLDivElement>(null), touched = useRef(false), b = BOOKS[Math.max(0, open)];
+  const [open, set] = useState(-1), [near, setNear] = useState(false), ref = useRef<HTMLDivElement>(null), touched = useRef(false), b = BOOKS[Math.max(0, open)];
   // the first book comes out by itself, which shows how the shelf works
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => { if (!touched.current) set(0); }, 450); }, { threshold: 0.45 });
-    io.observe(ref.current!); return () => io.disconnect();
+    io.observe(ref.current!);
+    // covers are fetched as the shelf gets close, so none of them opens blank
+    const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); setNear(true); } }, { rootMargin: "70% 0px" }); early.observe(ref.current!);
+    return () => { io.disconnect(); early.disconnect(); };
   }, []);
   const press = (i: number) => { touched.current = true; play(i, 0.12); if (i === open) go(BOOKS[i].slug); else set(i); };
   const row = (from: number, to: number) => (
@@ -41,7 +44,7 @@ export default function Books({ go }: { go: (slug: string) => void }) {
             <button className="book-body" onClick={() => press(i)} aria-pressed={on} aria-label={on ? `Go to ${k.name}` : `Take out ${k.name}`} data-cursor={on ? "Go to it" : undefined}>
               <span className="book-back" /><span className="book-top" />
               <span className="book-spine"><Mark of={k.slug} /><b className="d">{k.name}</b></span>
-              <span className="book-cover"><b className="d">{k.name}</b><small>{k.kind}</small><Cover b={k} /></span>
+              <span className="book-cover"><b className="d">{k.name}</b><small>{k.kind}</small><Cover b={k} near={near} /></span>
             </button>
           </li>
         );
