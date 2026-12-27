@@ -1,77 +1,145 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { disciplines, site, strengths } from "@/lib/content";
-import { asset, clamp, reduced } from "@/lib/util";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { disciplines, fits, site, story, strengths } from "@/lib/content";
+import { asset, clamp, lerp, reduced, trackProgress } from "@/lib/util";
 import { play } from "@/lib/sound";
-import { Art, Drift, Rise, Seam } from "./bits";
+import Elastic from "./Elastic";
+import { Rise, Seam } from "./bits";
 
-const STORY = "I like to listen first, understand the problem properly, then go looking for the idea that solves it. I have never fitted into one job title. I studied computer science. I write scripts. I plan websites. I talk to clients and keep teams moving. Bringing creativity and technology into the same room, and leaving with something real, is the part I enjoy most.";
+const LABELS = [...disciplines, fits], N = LABELS.length;
+const phone = () => innerWidth < 960;
 
-/** Words come up to full volume as you read down. */
-function Story() {
-  const ref = useRef<HTMLParagraphElement>(null);
+/** One label, seven names. Each job title is squeezed or stretched to fit the same box. Only the last one, her own name, sits right. */
+function Misfit() {
+  const wrap = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), head = useRef<HTMLDivElement>(null), perch = useRef<HTMLDivElement>(null), label = useRef<HTMLDivElement>(null), ruler = useRef<HTMLDivElement>(null), before = useRef(0);
+  const [i, set] = useState(0), [fit, setFit] = useState<{ fs: number; word: { fontStretch: string; letterSpacing: string }[] }>();
+  const now = LABELS[i], last = i === N - 1, fs = fit?.fs ?? 0;
+  const own = useCallback(() => fs, [fs]);
+
   useEffect(() => {
-    if (reduced()) return;
-    const el = ref.current!, words = [...el.children] as HTMLElement[]; let q = false;
-    const run = () => { q = false; const r = el.getBoundingClientRect(), p = clamp((innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.3)) * (words.length + 6); words.forEach((w, i) => (w.style.opacity = String(0.42 + 0.58 * clamp((p - i) / 5)))); };
-    const on = () => { if (!q) { q = true; requestAnimationFrame(run); } };
-    addEventListener("scroll", on, { passive: true }); run();
-    return () => removeEventListener("scroll", on);
+    let em: number[][] = [], dead = false;
+    const layout = () => {
+      if (dead || !em.length) return;
+      const st = stage.current!, inner = perch.current!.clientWidth * 0.965, most = Math.max(...em.map(w => w[0]));
+      const size = Math.min(inner / (most * 1.01), st.clientHeight * 0.31);
+      setFit({ fs: size, word: em.map((w, k) => {
+        const want = inner / size, s = want < w[1] ? 50 + (50 * (want - w[0])) / (w[1] - w[0]) : 100 + (50 * (want - w[1])) / (w[2] - w[1]);
+        return { fontStretch: clamp(s, 50, 150).toFixed(1) + "%", letterSpacing: Math.max(0, (want - w[2]) / LABELS[k].name.length).toFixed(4) + "em" };
+      }) });
+      requestAnimationFrame(() => {
+        if (dead) return;
+        const top = perch.current!.offsetTop, room = phone() ? top - head.current!.offsetTop - head.current!.offsetHeight + 10 : top - 10 - st.clientWidth * 0.014;
+        st.style.setProperty("--her", Math.min(room, st.clientWidth * (phone() ? 1.06 : 0.5)) + "px");
+      });
+    };
+    document.fonts.load("900 100px 'Anybody Variable'").finally(() => {
+      if (dead) return;
+      const words = [...ruler.current!.children] as HTMLElement[]; em = words.map(() => []);
+      [50, 100, 150].forEach((s, k) => { ruler.current!.style.fontStretch = s + "%"; words.forEach((w, j) => (em[j][k] = w.getBoundingClientRect().width / 100)); });
+      layout();
+    });
+    addEventListener("resize", layout);
+    const stop = reduced() ? (set(N - 1), () => {}) : trackProgress(wrap.current!, p => set(Math.min(N - 1, Math.floor(p * N + 0.001))));
+    return () => { dead = true; stop(); removeEventListener("resize", layout); };
   }, []);
-  return <p ref={ref} className="text-[clamp(1.45rem,2.7vw,2.55rem)] font-medium leading-[1.24] tracking-[-.012em]">{STORY.split(" ").map((w, i) => <span key={i}>{w} </span>)}</p>;
-}
 
-function Portrait() {
-  const { portrait, portraitAlt } = site.photos;
+  const hop = () => { if (!reduced()) perch.current!.animate({ translate: ["0 0", "0 -26px", "0 4px", "0 0"] }, { duration: 620, easing: "cubic-bezier(.3,0,.3,1)" }); };
+  useEffect(() => {
+    if (before.current === i) return; before.current = i;
+    if (reduced()) return;
+    play(i, 0.1);
+    if (i === N - 1) hop();
+    else perch.current!.animate({ translate: ["0 0", "-13px 0", "10px 0", "-6px 0", "3px 0", "0 0"], rotate: ["0deg", "-.5deg", ".4deg", "-.2deg", "0deg", "0deg"] }, { duration: 430, easing: "ease-out" });
+  }, [i]);
+  const go = (k: number) => { const w = wrap.current!, r = w.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + ((k + 0.5) / N) * (r.height - innerHeight) }); };
+
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[min(100%,calc((100svh-130px)*.8))] max-lg:max-w-full overflow-clip rounded-[14px] bg-rani" style={{ borderTopRightRadius: "50% 40%", borderTopLeftRadius: "50% 40%" }}>
-      {portrait
-        // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={asset(portrait)} alt={portraitAlt} loading="lazy" className="absolute inset-[-8%_0] h-[116%] w-full object-cover" />
-        : <>
-            <div aria-hidden className="absolute inset-0 flex items-end">{[38, 62, 48, 80, 92, 74, 88, 58, 70, 44].map((h, i) => <i key={i} className="flex-1 rounded-t-full bg-[#b8095f]" style={{ height: h + "%" }} />)}</div>
-            <Drift by={-70} className="absolute inset-x-[12%] bottom-[5%] top-[11%]"><Art name="mic" className="h-full w-full" alt="A pink studio microphone" /></Drift>
-          </>}
+    <div ref={wrap} className="misfit" style={{ ["--steps" as string]: N }}>
+      <div ref={stage} className="misfit-stage">
+        <div ref={head} className="misfit-head"><Rise className="d misfit-title">I have never fitted into one job title.</Rise></div>
+        <div className="misfit-say" aria-hidden>
+          <div key={i} className="misfit-line"><p className="d h3">{now.aside}</p><p>{now.line}</p></div>
+        </div>
+        <div ref={perch} className="perch">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(site.photos.cutout)} width={951} height={1120} alt={site.photos.cutoutAlt} loading="lazy" draggable={false} onClick={hop} className="her" />
+          <div ref={label} aria-hidden className="misfit-label" data-own={last || undefined} style={{ background: `var(--color-${now.bg})`, color: `var(--color-${now.fg})`, fontSize: fs || undefined }}>
+            {last && fs ? <Elastic text={now.name.toUpperCase()} size={own} /> : <div key={i} className="misfit-word" data-tail={/[gpqy]/.test(now.name) || undefined} style={fit?.word[i]}>{[...now.name].map((c, k) => <b key={k} style={{ ["--k" as string]: k }}>{c === " " ? "\u00a0" : c}</b>)}</div>}
+          </div>
+        </div>
+        <div className="misfit-ticks">{LABELS.map((l, k) => <button key={l.name} aria-label={`Show ${l.name}`} aria-pressed={k === i} onClick={() => go(k)}><i /></button>)}</div>
+        <div ref={ruler} aria-hidden className="misfit-ruler">{LABELS.map(l => <span key={l.name}>{l.name}</span>)}</div>
+      </div>
+      <dl className="misfit-list">{LABELS.map(l => <div key={l.name}><dt className="d h3">{l.name}</dt><dd>{l.line}</dd></div>)}</dl>
     </div>
   );
 }
 
-function Dial() {
-  const [v, set] = useState(0), i = Math.round(v), d = disciplines[i];
+/** Her story in one breath, with pictures sitting inside the sentence. Point at one to see it large. */
+function Story() {
+  const text = useRef<HTMLParagraphElement>(null), big = useRef<HTMLDivElement>(null);
+  const [n, show] = useState(-1), pics = story.filter(s => typeof s !== "string"), pic = pics[n];
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -14% 0px" });
+    text.current!.querySelectorAll(".peek").forEach(e => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (n < 0) return;
+    const el = big.current!; let x = -1, y = 0, tx = 0, ty = 0, id = 0;
+    const tick = () => { const dx = tx - x; x = lerp(x, tx, 0.14); y = lerp(y, ty, 0.14); el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${clamp(dx * 0.05, -9, 9).toFixed(2)}deg)`; id = requestAnimationFrame(tick); };
+    const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); tx = clamp(e.clientX + 26, 16, innerWidth - el.offsetWidth - 16); ty = clamp(e.clientY - el.offsetHeight - 18, 16, innerHeight - el.offsetHeight - 80); if (x < 0) { x = tx; y = ty + 30; } void r; };
+    addEventListener("pointermove", move); id = requestAnimationFrame(tick);
+    return () => { removeEventListener("pointermove", move); cancelAnimationFrame(id); };
+  }, [n < 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  let k = -1;
   return (
-    <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-      <div aria-live="polite" className="min-h-[11.5rem] lg:min-h-[15rem]">
-        <p key={d.name} className="d text-[clamp(2.7rem,7.6vw,7.4rem)]" style={{ animation: "tune .55s cubic-bezier(.2,1.4,.4,1)" }}>{d.name}</p>
+    <>
+      <p ref={text} className="d story">
+        {story.map((s, i) => {
+          if (typeof s === "string") return <span key={i}>{s} </span>;
+          const at = ++k;
+          return (
+            <span key={i} className="peek" style={{ background: `var(--color-${s.bg ?? "rani"})`, ["--w" as string]: s.wide ?? 2 }} onPointerEnter={e => { if (e.pointerType === "mouse") { show(at); play(at, 0.08); } }} onPointerLeave={() => show(-1)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(s.src)} alt={s.alt} loading="lazy" draggable={false} className={s.art ? "object-contain p-[.06em]" : "object-cover"} style={{ objectPosition: s.at }} />
+            </span>
+          );
+        })}
+      </p>
+      <div ref={big} aria-hidden className="peek-big" data-on={pic ? true : undefined} style={{ background: `var(--color-${pic?.bg ?? "rani"})` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {pics.map((p, i) => <img key={p.src} src={asset(p.src)} alt="" loading="lazy" className={p.art ? "object-contain p-8" : "object-cover"} style={{ opacity: i === n ? 1 : 0, objectPosition: p.at }} />)}
       </div>
-      <div className="pb-2">
-        <p className="min-h-[5.4rem] text-[20px] leading-snug">{d.line}</p>
-        <label className="mt-3 block font-semibold" htmlFor="dial">Turn the dial</label>
-        <input id="dial" className="fader" type="range" min={0} max={disciplines.length - 1} step={0.01} value={v} aria-valuetext={d.name}
-          onChange={e => { const n = +e.target.value; if (Math.round(n) !== i) play(Math.round(n)); set(n); }}
-          onPointerUp={() => set(i)} onKeyDown={e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (k) { e.preventDefault(); const n = clamp(i + k, 0, disciplines.length - 1); set(n); play(n); } }} />
-        <div aria-hidden className="ticks h-4" />
-      </div>
-      <style>{`@keyframes tune{from{font-stretch:50%;transform:skewX(-14deg) translateX(-.1em)}to{font-stretch:78%}}`}</style>
-    </div>
+    </>
+  );
+}
+
+/** What she stands on: eight strengths as eight equaliser bars. */
+const TALL = [0.74, 0.92, 0.68, 1, 0.82, 0.95, 0.7, 0.88], WIDE = [100, 84, 92, 98, 88, 96, 80, 90];
+const HUE = [["genda", "jamun"], ["rani", "malai"], ["lilac", "jamun"], ["pista", "jamun"], ["jamun", "malai"], ["genda", "jamun"], ["rani", "malai"], ["lilac", "jamun"]];
+function Levels() {
+  const ref = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { e.target.classList.add("in"); io.disconnect(); } }, { rootMargin: "0px 0px -18% 0px" });
+    io.observe(ref.current!); return () => io.disconnect();
+  }, []);
+  return (
+    <ul ref={ref} className="levels">
+      {strengths.map((s, i) => (
+        <li key={s} className="d" onPointerEnter={() => play(i, 0.1)} style={{ background: `var(--color-${HUE[i % 8][0]})`, color: `var(--color-${HUE[i % 8][1]})`, ["--i" as string]: i, ["--tall" as string]: TALL[i % 8], ["--wide" as string]: WIDE[i % 8] + "%" }}><span>{s}</span></li>
+      ))}
+    </ul>
   );
 }
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-clip bg-malai pb-[clamp(110px,15vw,240px)] pt-[clamp(80px,9vw,140px)]">
-      <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
-        <div className="relative lg:sticky lg:top-6 lg:self-start">
-          <Portrait />
-        </div>
-        <div className="lg:pt-10">
-          <Rise className="d h2">{"Hello, I\u00a0am Shravya."}</Rise>
-          <p className="mt-6 max-w-[34rem] text-[19px]">In Telugu, my name describes something pleasant to listen to. I took the hint.</p>
-          <div className="mt-14"><Story /></div>
-          <h3 className="mt-20 text-[19px] font-semibold">What you can count on me for</h3>
-          <ul className="stretchy mt-4">{strengths.map(s => <li key={s} className="d py-[.18em] text-[clamp(1.55rem,2.9vw,2.7rem)] leading-[1.02]"><span>{s}</span></li>)}</ul>
-        </div>
-      </div>
-      <div className="wrap mt-28 lg:mt-40"><Dial /></div>
+    <section id="about" className="relative overflow-clip bg-malai">
+      <Misfit />
+      <div className="wide pt-[clamp(84px,10vw,170px)]"><Story /></div>
+      <div className="wide pt-[clamp(84px,10vw,170px)]"><h3 className="d h3">What you can count on me for</h3></div>
+      <Levels />
       <Seam color="blush" />
     </section>
   );

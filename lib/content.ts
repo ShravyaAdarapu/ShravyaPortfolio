@@ -8,9 +8,9 @@ export const site = {
     "Shravya Adarapu works across digital growth, creative strategy, technology, content, brand communication and operations. See her website projects, content work and data engineering.",
   /** Fill these in and the contact section switches them on. */
   contact: { email: "shravyaadarapu4@gmail.com", linkedin: "https://www.linkedin.com/in/shravya-adarapu/", instagram: "", phone: "" },
-  /** Drop photos in public/photos and set the path here, for example "photos/portrait.webp". */
+  /** Drop photos in public/photos and set the path here, for example "photos/listening.webp". */
   photos: {
-    portrait: "photos/portrait.webp", portraitAlt: "Shravya Adarapu smiling on a blue bench beside pink bougainvillea",
+    cutout: "photos/cutout.webp", cutoutAlt: "Shravya Adarapu smiling and leaning over a giant label",
     behindTheScenes: "photos/interview.webp", behindTheScenesAlt: "Shravya on a green stool with her notes, interviewing a guest on a terrace while a camera records",
     contact: "photos/listening.webp", contactAlt: "Shravya in a pink kurta, holding a small microphone",
   },
@@ -35,13 +35,33 @@ export const stations = [
   { id: "contact", label: "Contact" },
 ];
 
+/** The fields she works across. Each takes a turn on the big label in About. */
 export const disciplines = [
-  { name: "Digital growth", line: "Helping a brand get found, through search, local listings and the website itself." },
-  { name: "Creative strategy", line: "Working out what is worth saying before anyone picks up a camera." },
-  { name: "Technology", line: "Computer science by training, so data pipelines and AI workflows are familiar ground." },
-  { name: "Content", line: "Scripts, reels, podcast questions, carousels, and the calendar that holds them together." },
-  { name: "Brand communication", line: "Making sure a doctor, a founder and a school each sound like themselves." },
-  { name: "Operations", line: "Requirements, approvals, shoots and follow ups, all kept moving." },
+  { name: "Digital growth", aside: "Part of me.", line: "Helping a brand get found, through search, local listings and the website itself.", bg: "genda", fg: "jamun" },
+  { name: "Creative strategy", aside: "Also me.", line: "Working out what is worth saying before anyone picks up a camera.", bg: "lilac", fg: "jamun" },
+  { name: "Technology", aside: "Me again.", line: "Computer science by training, so data pipelines and AI workflows are familiar ground.", bg: "pista", fg: "jamun" },
+  { name: "Content", aside: "Still me.", line: "Scripts, reels, podcast questions, carousels, and the calendar that holds them together.", bg: "blush", fg: "jamun" },
+  { name: "Brand communication", aside: "This as well.", line: "Making sure a doctor, a founder and a school each sound like themselves.", bg: "jamun", fg: "malai" },
+  { name: "Operations", aside: "And this.", line: "Requirements, approvals, shoots and follow ups, all kept moving.", bg: "genda", fg: "jamun" },
+];
+export const fits = { name: "Shravya", aside: "That one fits.", line: "In Telugu, my name describes something pleasant to listen to. I took the hint.", bg: "rani", fg: "malai" };
+
+/** Her story, with pictures placed inside the sentence. `wide` is the window width in letters, `art` marks a 3D object. */
+export type Window = { src: string; alt: string; bg?: string; at?: string; wide?: number; art?: boolean };
+export const story: (string | Window)[] = [
+  "I like to listen first,",
+  { src: "photos/interview.webp", alt: "Shravya listening to a guest during an interview on a terrace", at: "22% 40%", wide: 2.3 },
+  "understand the problem properly, then go looking for the idea that solves it. I studied computer science.",
+  { src: "obj/laptop.webp", alt: "", bg: "lilac", art: true, wide: 1.7 },
+  "I write scripts.",
+  { src: "obj/clapper.webp", alt: "", bg: "genda", art: true, wide: 1.6 },
+  "I plan websites.",
+  { src: "work/upsc-long.webp", alt: "The home page of the UPSC Radio website", at: "50% 3%", wide: 2.2 },
+  "I talk to clients and keep teams moving.",
+  { src: "photos/planning.webp", alt: "Shravya and her college team planning an event around a laptop", at: "40% 35%", wide: 2.5 },
+  "Bringing creativity and technology into the same room, and leaving with something real,",
+  { src: "photos/camera.webp", alt: "Shravya looking through a camera viewfinder", at: "50% 45%", wide: 1.6 },
+  "is the part I enjoy most.",
 ];
 
 export const strengths = [

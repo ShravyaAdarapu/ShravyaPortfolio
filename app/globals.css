@@ -28,6 +28,8 @@ button { cursor: pointer; }
 .h3 { font-size: clamp(1.7rem, 3.4vw, 3.2rem); line-height: 1; }
 .wrap { width: min(100% - 40px, 1320px); margin-inline: auto; }
 @media (min-width: 60rem) { .wrap { width: min(100% - 112px, 1320px); } }
+.wide { width: min(100% - 40px, 1760px); margin-inline: auto; }
+@media (min-width: 60rem) { .wide { width: min(100% - 80px, 1760px); } }
 
 .bg-c-malai { background: var(--color-malai); } .bg-c-jamun { background: var(--color-jamun); } .bg-c-rani { background: var(--color-rani); }
 .bg-c-genda { background: var(--color-genda); } .bg-c-lilac { background: var(--color-lilac); } .bg-c-pista { background: var(--color-pista); } .bg-c-blush { background: var(--color-blush); }
@@ -107,14 +109,84 @@ input[type=range].fader:active { cursor: grabbing; }
 .blank { background: transparent; border: 0; border-bottom: 3px solid currentColor; color: inherit; font: inherit; font-stretch: inherit; padding: 0 .1em .04em; min-width: 3ch; max-width: 100%; field-sizing: content; }
 .blank::placeholder { color: inherit; opacity: .8; }
 
+/* Opening line: each station writes itself in from the left. */
+.station { animation: station .55s cubic-bezier(.2,.9,.3,1); }
+@keyframes station { from { clip-path: inset(0 100% 0 0); font-stretch: 50%; } to { clip-path: inset(-10% -5% -10% 0); } }
+
+/* About, part one: she leans on one label while job titles try to fit inside it. */
+.misfit { height: calc(100svh + var(--steps) * 19svh); }
+.misfit-stage { position: sticky; top: 0; height: calc(100svh - var(--bar)); overflow: clip; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto auto; padding: 30px 16px 18px; }
+.misfit-title { font-size: clamp(2.7rem, min(13.4vw, 8.2svh), 4.4rem); line-height: .9; max-width: 9.2em; }
+.misfit-head { position: relative; z-index: 3; }
+.misfit-say { grid-row: 4; min-height: 8.4rem; padding-top: 1.1rem; font-size: 17px; line-height: 1.4; }
+.misfit-say .h3 { font-size: clamp(1.7rem, 3svh, 2.4rem); margin-bottom: .3em; }
+.misfit-line { animation: station .5s cubic-bezier(.2,.9,.3,1); }
+.perch { position: relative; grid-row: 3; rotate: -1.4deg; }
+.her { position: absolute; bottom: calc(100% - 1px); right: 0; height: var(--her, 40svh); width: auto; max-width: none; user-select: none; cursor: pointer; }
+.misfit-label { position: relative; display: grid; align-items: center; margin-left: auto; width: 100%; height: 1.13em; padding-inline: 1.75%; border-radius: .11em; overflow: clip; font-size: 13vw; transition: background .35s, color .35s, width .7s cubic-bezier(.3,1.5,.4,1); }
+.misfit-word { font: 900 1em/1 var(--font-display); font-stretch: 60%; text-align: center; white-space: nowrap; animation: fitin .6s cubic-bezier(.2,1.7,.35,1); translate: 0 .045em; }
+.misfit-word[data-tail] { translate: 0 0; }
+.misfit-word b { display: inline-block; font-weight: inherit; animation: letter .5s cubic-bezier(.2,.9,.3,1) backwards; animation-delay: calc(var(--k) * 14ms); }
+@keyframes fitin { from { font-stretch: 50%; } }
+@keyframes letter { from { transform: translateY(110%); } }
+.misfit-label .name { translate: 0 .005em; }
+.misfit-label .name span:hover { color: var(--color-genda); }
+.misfit-ruler { position: absolute; visibility: hidden; pointer-events: none; font: 900 100px/1 var(--font-display); white-space: nowrap; }
+.misfit-ruler span { display: inline-block; position: absolute; }
+.misfit-ticks { grid-row: 5; display: flex; margin-left: -11px; }
+.misfit-ticks button { display: grid; place-items: center; width: 28px; height: 44px; }
+.misfit-ticks i { width: 5px; height: 14px; border-radius: 9px; background: currentColor; transition: height .35s cubic-bezier(.2,1.6,.4,1), background .3s; }
+.misfit-ticks [aria-pressed=true] i { height: 34px; background: var(--color-rani); }
+.misfit-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 60rem) {
+  .misfit-stage { grid-template-columns: minmax(0,1fr) minmax(0,.86fr); grid-template-rows: auto minmax(0,1fr) auto; padding: clamp(22px,4.6svh,56px) 40px clamp(26px,4.4svh,46px); }
+  .misfit-title { font-size: clamp(3rem, min(6.5vw, 12svh), 8rem); max-width: 7.4em; }
+  .misfit-say { grid-row: 2; min-height: 0; max-width: 33rem; padding-top: clamp(14px,3.4svh,34px); font-size: clamp(17px,1.2vw,21px); }
+  .misfit-say .h3 { font-size: clamp(1.5rem, min(2.3vw,4.4svh), 2.7rem); }
+  .perch { grid-column: 1 / -1; grid-row: 3; rotate: -1deg; }
+  .her { right: 6.5%; }
+  .misfit-label[data-own] { width: 84%; }
+  .misfit-ticks { position: absolute; right: 26px; top: 50%; translate: 0 -78%; flex-direction: column; margin: 0; z-index: 3; }
+  .misfit-ticks button { width: 44px; height: 26px; }
+  .misfit-ticks i { width: 14px; height: 5px; transition: width .35s cubic-bezier(.2,1.6,.4,1), background .3s; }
+  .misfit-ticks [aria-pressed=true] i { width: 34px; height: 5px; }
+}
+@media (min-width: 60rem) and (min-aspect-ratio: 19/10) { .misfit-head { grid-column: 1 / -1; } .misfit-title { font-size: min(6.6vw, 14.6svh); max-width: 10.2em; } }
+
+/* About, part two: pictures that open inside the sentence. */
+.story { font-size: clamp(2.05rem, 3.75vw, 4.7rem); font-weight: 800; font-stretch: 74%; line-height: 1.08; text-wrap: pretty; }
+.peek { position: relative; display: inline-block; vertical-align: -.14em; width: calc(var(--w) * 1em); height: .92em; margin: 0 .16em 0 0; border-radius: .24em; overflow: clip; clip-path: inset(0 100% 0 0 round .24em); transition: clip-path .95s cubic-bezier(.65,0,.15,1); }
+.peek.in { clip-path: inset(0 round .24em); }
+.peek img, .peek-big img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.peek img { transition: scale .6s cubic-bezier(.2,.9,.3,1); }
+.peek:hover img { scale: 1.12; }
+.peek-big { position: fixed; left: 0; top: 0; z-index: 70; width: min(31vw, 520px); aspect-ratio: 5 / 4; border-radius: 22px; overflow: clip; pointer-events: none; visibility: hidden; clip-path: inset(50% round 22px); transition: clip-path .45s cubic-bezier(.65,0,.15,1), visibility 0s .45s; will-change: transform; }
+.peek-big[data-on] { visibility: visible; clip-path: inset(0 round 22px); transition-delay: 0s; }
+.peek-big img { transition: opacity .2s; }
+@media (max-width: 59.99rem) { .peek-big { display: none; } }
+
+/* About, part three: strengths as equaliser bars. Lying down on a phone, standing up on a wide screen. */
+.levels { margin-top: 26px; padding: 0 0 clamp(110px,16vw,170px); display: grid; gap: 8px; }
+.levels li { display: grid; align-items: center; width: calc(var(--wide) - 14px); min-height: 60px; padding: 12px 34px 13px 20px; border-radius: 0 99px 99px 0; font-size: 19px; line-height: 1.02; translate: -102% 0; transition: translate .8s cubic-bezier(.2,1.1,.3,1) calc(var(--i) * 45ms); }
+.levels.in li { translate: 0 0; }
+@media (min-width: 60rem) {
+  .levels { grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); align-items: end; gap: 0; height: clamp(430px, 34vw, 660px); margin-top: clamp(-20px,-1vw,0px); padding: 0; }
+  .levels li { align-items: start; justify-items: center; text-align: center; width: auto; height: calc(var(--tall) * 100%); min-height: 0; margin: 0 -.5px -30px; padding: clamp(46px,4.3vw,84px) 6px 0; border-radius: 50vw 50vw 0 0; font-size: clamp(15px, 1.36vw, 27px); translate: 0 104%; }
+  .levels.in li:hover { translate: 0 -30px; transition: translate .45s cubic-bezier(.2,1.6,.4,1); }
+  .levels span { animation: level 3.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -900ms); }
+}
+@keyframes level { from { transform: translateY(0); } to { transform: translateY(9px); } }
+
 @media (max-width: 59.99rem) { .hide-sm { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   html { overflow-x: clip; scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .sheet.in { clip-path: none; }
   .intro { display: none; }
+  .misfit, .misfit-stage { height: auto; position: relative; }
+  .misfit-stage { min-height: calc(100svh - var(--bar)); }
+  .misfit-ticks { display: none; }
+  .misfit-list { position: static; width: min(100% - 40px, 1320px); height: auto; clip-path: none; margin: 60px auto 0; display: grid; gap: 32px 60px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .peek { clip-path: inset(0 round .24em); }
+  .levels li { translate: 0 0; }
 }
-
-.station{animation:station .55s cubic-bezier(.2,.9,.3,1)}
-@keyframes station{from{clip-path:inset(0 100% 0 0);font-stretch:50%}to{clip-path:inset(-10% -5% -10% 0)}}
-@media (prefers-reduced-motion:reduce){.station{animation:none}}

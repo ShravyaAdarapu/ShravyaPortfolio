@@ -1,71 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { asset, clamp, lerp, loopWhileVisible, reduced } from "@/lib/util";
+import { asset, lerp, loopWhileVisible, reduced } from "@/lib/util";
 import { onHit, onSound, play, setSound } from "@/lib/sound";
 import { Seam } from "./bits";
+import Elastic from "./Elastic";
 
-const LETTERS = [..."SHRAVYA"];
-
-/** The name fills the screen at every size. Letters trade width with each other, so one can only swell if the rest make room. */
-function Name({ cap = 0.41 }: { cap?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const box = ref.current!, els = [...box.children] as HTMLElement[];
-    let w: number[][] = [], lines: { idx: number[]; fs: number }[] = [], W = 0, dead = false;
-    const weight = els.map(() => 1); let px = -9999, near = 0;
-    const measure = () => {
-      els.forEach(e => { e.style.width = "auto"; e.style.fontSize = "200px"; });
-      w = els.map(() => []);
-      [50, 100, 150].forEach((s, k) => { els.forEach(e => (e.style.fontStretch = s + "%")); els.forEach((e, i) => (w[i][k] = e.getBoundingClientRect().width / 200)); });
-    };
-    const layout = () => {
-      W = box.clientWidth;
-      const groups = innerWidth < 720 ? [[0, 1, 2, 3], [4, 5, 6]] : [[0, 1, 2, 3, 4, 5, 6]];
-      lines = groups.map(idx => {
-        const min = idx.reduce((s, i) => s + w[i][0], 0);
-        return { idx, fs: Math.min(W / (min * 1.2), innerHeight * (groups.length > 1 ? 0.3 : cap)) };
-      });
-      lines.forEach(l => l.idx.forEach(i => (els[i].style.fontSize = l.fs + "px")));
-    };
-    const draw = (t: number) => {
-      const rects = near > 0.01 ? els.map(e => e.getBoundingClientRect()) : [];
-      els.forEach((_, i) => {
-        const idle = 1 + 0.75 * Math.sin(t / 1100 - i * 0.85);
-        let target = idle;
-        if (near > 0.01) { const c = rects[i].left + rects[i].width / 2; const d = (c - px) / (W * 0.13); target = lerp(idle, 0.12 + 4.2 * Math.exp(-d * d), near); }
-        weight[i] = lerp(weight[i], target, 0.11);
-      });
-      near = lerp(near, px > -999 ? 1 : 0, 0.08);
-      lines.forEach(({ idx, fs }) => {
-        const min = idx.reduce((s, i) => s + w[i][0] * fs, 0), extra = W - min - 1, sum = idx.reduce((s, i) => s + weight[i], 0);
-        let spare = 0; const width: Record<number, number> = {};
-        idx.forEach(i => { const want = w[i][0] * fs + (extra * weight[i]) / sum, max = w[i][2] * fs; width[i] = Math.min(want, max); spare += want - width[i]; });
-        idx.forEach(i => {
-          width[i] += spare / idx.length;
-          const em = width[i] / fs, [a, b, c] = w[i];
-          const s = em < b ? 50 + 50 * clamp((em - a) / (b - a)) : 100 + 50 * clamp((em - b) / (c - b));
-          els[i].style.fontStretch = s.toFixed(1) + "%"; els[i].style.width = width[i].toFixed(2) + "px";
-        });
-      });
-    };
-    let stop = () => {};
-    const fit = () => { if (!dead && w.length) { layout(); draw(0); } };
-    document.fonts.load("900 100px 'Anybody Variable'").finally(() => {
-      if (dead) return; measure(); layout(); draw(1500);
-      if (!reduced()) stop = loopWhileVisible(box, draw);
-    });
-    const move = (e: PointerEvent) => { px = e.clientX; }, leave = () => { px = -9999; };
-    box.addEventListener("pointermove", move); box.addEventListener("pointerleave", leave); addEventListener("resize", fit);
-    return () => { dead = true; stop(); removeEventListener("resize", fit); box.removeEventListener("pointermove", move); box.removeEventListener("pointerleave", leave); };
-  }, [cap]);
-  return (
-    <h1 aria-label="Shravya Adarapu">
-      <div ref={ref} aria-hidden className="name flex-wrap" style={{ fontSize: "24vw", fontStretch: "55%", rowGap: ".04em" }}>
-        {LETTERS.map((l, i) => <span key={i} onPointerEnter={() => play(i)} onPointerDown={() => play(i)}>{l}</span>)}
-      </div>
-    </h1>
-  );
-}
+/** Her name fills the screen at every size: one row on a wide screen, two on a phone. */
+const rows = () => (innerWidth < 720 ? [[0, 1, 2, 3], [4, 5, 6]] : [[0, 1, 2, 3, 4, 5, 6]]);
+const size = (width: number, min: number, n: number) => Math.min(width / (min * 1.2), innerHeight * (n > 1 ? 0.3 : 0.41));
 
 /** The radio is a live 3D model. It falls back to a still when WebGL or motion is unavailable. */
 function Radio() {
@@ -142,7 +84,7 @@ export default function Hero() {
         <a href="#top" className="d min-h-11 content-center text-[19px] no-underline">Shravya Adarapu</a>
         <div className="flex items-center gap-6"><SoundButton /><a href="#contact" className="hide-sm link content-center min-h-11 font-semibold">Write to me</a></div>
       </header>
-      <div className="px-4 pt-2 lg:px-9"><Name /></div>
+      <div className="px-4 pt-2 lg:px-9"><h1 aria-label="Shravya Adarapu"><Elastic text="SHRAVYA" rows={rows} size={size} /></h1></div>
       <div className="pointer-events-none relative z-10 grid flex-1 items-end gap-x-8 px-5 lg:grid-cols-[minmax(0,1fr)_min(38vw,62svh)_minmax(0,1fr)] lg:px-10">
         <div className="pointer-events-auto order-2 pb-5 lg:order-1 lg:pb-2">
           <p aria-live="polite" className="d text-[clamp(2.1rem,min(3.1vw,6.4svh),4rem)] leading-[.98]"><span key={n} className="station block">{s.a}<br />{s.b}</span></p>
