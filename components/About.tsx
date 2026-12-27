@@ -24,7 +24,7 @@ function Story() {
 function Portrait() {
   const { portrait, portraitAlt } = site.photos;
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[min(100%,calc((100svh-290px)*.8+60px))] max-lg:max-w-full overflow-clip rounded-[14px] bg-rani" style={{ borderTopRightRadius: "50% 40%", borderTopLeftRadius: "50% 40%" }}>
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-[min(100%,calc((100svh-130px)*.8))] max-lg:max-w-full overflow-clip rounded-[14px] bg-rani" style={{ borderTopRightRadius: "50% 40%", borderTopLeftRadius: "50% 40%" }}>
       {portrait
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={asset(portrait)} alt={portraitAlt} loading="lazy" className="absolute inset-[-8%_0] h-[116%] w-full object-cover" />
@@ -62,7 +62,6 @@ export default function About() {
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div className="relative lg:sticky lg:top-6 lg:self-start">
           <Portrait />
-          <p lang="te" className="relative z-10 mt-[.02em] text-center font-telugu text-[clamp(6rem,11.5vw,11rem)] font-extrabold leading-[1.15] text-jamun" title="Shravya, in Telugu">శ్రావ్య</p>
         </div>
         <div className="lg:pt-10">
           <Rise className="d h2">{"Hello, I\u00a0am Shravya."}</Rise>

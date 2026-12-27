@@ -13,7 +13,6 @@
   --color-blush: #ffc6d5;
   --font-display: "Anybody Variable", "Arial Black", sans-serif;
   --font-sans: "Instrument Sans Variable", "Segoe UI", sans-serif;
-  --font-telugu: "Baloo Tammudu 2 Variable", "Noto Sans Telugu", sans-serif;
   --breakpoint-lg: 60rem;
 }
 :root { --bar: 60px; }

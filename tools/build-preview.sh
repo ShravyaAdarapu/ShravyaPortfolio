@@ -7,7 +7,7 @@ npx esbuild preview-src/entry.tsx --bundle --splitting --format=esm --minify --o
 npx tailwindcss -i app/globals.css -o preview-dist/site.css --minify 2>/dev/null
 mkdir -p preview-dist/fonts
 F=node_modules/@fontsource-variable
-cp $F/anybody/files/anybody-latin-wdth-normal.woff2 $F/instrument-sans/files/instrument-sans-latin-wght-normal.woff2 $F/baloo-tammudu-2/files/baloo-tammudu-2-telugu-wght-normal.woff2 preview-dist/fonts/
+cp $F/anybody/files/anybody-latin-wdth-normal.woff2 $F/instrument-sans/files/instrument-sans-latin-wght-normal.woff2 preview-dist/fonts/
 cp -r public/obj public/work preview-dist/
 [ -d public/photos ] && cp -r public/photos preview-dist/ || true
 cp preview-src/index.html preview-dist/index.html

@@ -23,7 +23,7 @@ function Name() {
       const groups = innerWidth < 720 ? [[0, 1, 2, 3], [4, 5, 6]] : [[0, 1, 2, 3, 4, 5, 6]];
       lines = groups.map(idx => {
         const min = idx.reduce((s, i) => s + w[i][0], 0);
-        return { idx, fs: Math.min(W / (min * 1.2), innerHeight * (groups.length > 1 ? 0.3 : 0.62)) };
+        return { idx, fs: Math.min(W / (min * 1.2), innerHeight * (groups.length > 1 ? 0.3 : 0.41)) };
       });
       lines.forEach(l => l.idx.forEach(i => (els[i].style.fontSize = l.fs + "px")));
     };
@@ -79,7 +79,7 @@ function Radio() {
         const { radio, stage } = await import("@/lib/objects");
         if (dead || !cv.current) return;
         const s = stage(cv.current, Math.min(devicePixelRatio, 1.75)), r = radio();
-        s.scene.add(r.root); s.camera.position.z = 13.5; s.camera.lookAt(0, 0.35, 0);
+        s.scene.add(r.root); s.camera.position.z = 14.6; s.camera.lookAt(0, 0.5, 0);
         const size = () => { const n = wrap.current!.clientWidth; s.renderer.setSize(n, n, false); };
         size();
         let mx = 0, my = 0, rx = 0, ry = 0, thump = 0, spin = 0, last = scrollY;
@@ -125,19 +125,19 @@ export function SoundButton() {
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[calc(100svh-var(--bar))] flex-col overflow-clip bg-lilac pb-[clamp(70px,11vw,170px)]">
+    <section id="top" className="relative flex min-h-[calc(100svh-var(--bar))] flex-col overflow-clip bg-lilac pb-[clamp(70px,11vw,170px)] lg:pb-[clamp(24px,9svh,110px)]">
       <header className="relative z-20 flex items-center justify-between px-5 pb-3 pt-4 lg:px-10">
         <a href="#top" className="d min-h-11 content-center text-[19px] no-underline">Shravya Adarapu</a>
         <div className="flex items-center gap-6"><SoundButton /><a href="#contact" className="hide-sm link content-center min-h-11 font-semibold">Write to me</a></div>
       </header>
       <div className="px-4 pt-2 lg:px-9"><Name /></div>
       <div className="relative z-10 grid flex-1 grid-cols-1 items-end gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:px-10">
-        <div className="order-2 max-w-[42rem] pb-6 lg:order-1 lg:pb-[3vw]">
-          <p className="d text-[clamp(2.1rem,4.1vw,4.3rem)] leading-[.98]">I find the idea,<br />then bring it to life.</p>
+        <div className="order-2 max-w-[42rem] pb-6 lg:order-1 lg:pb-[min(3vw,3svh)]">
+          <p className="d text-[clamp(2.1rem,4.1vw,4.3rem)] lg:text-[clamp(2.1rem,min(4.1vw,7.6svh),4.6rem)] leading-[.98]">I find the idea,<br />then bring it to life.</p>
           <p className="mt-4 max-w-[33rem] text-[18px] lg:text-[20px]">I am Shravya. I plan websites, write scripts, grow brands online and keep teams moving, wherever creative, technology and business meet.</p>
           <div className="mt-6 flex flex-wrap gap-3"><a className="btn btn-dark" href="#work">See my work</a><a className="btn btn-light" href="#about">Meet me first</a></div>
         </div>
-        <div className="order-1 mx-auto -mt-[22vw] w-[min(100%,max(440px,68vw))] lg:order-2 lg:-mb-[6vw] lg:-mt-[19vw] lg:w-[min(100%,820px)] pointer-events-none"><Radio /></div>
+        <div className="order-1 mx-auto -mt-[22vw] w-[min(100%,max(440px,68vw))] lg:order-2 lg:-mb-[min(6vw,10svh)] lg:-mt-[min(19vw,27svh)] lg:w-[min(100%,820px,86svh)] pointer-events-none"><Radio /></div>
       </div>
       <Seam color="malai" />
     </section>

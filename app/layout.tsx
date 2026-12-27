@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/anybody/wdth.css";
 import "@fontsource-variable/instrument-sans/wght.css";
-import "@fontsource-variable/baloo-tammudu-2/wght.css";
 import "./globals.css";
 import { site } from "@/lib/content";
 

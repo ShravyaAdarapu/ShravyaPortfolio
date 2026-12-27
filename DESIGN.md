@@ -4,7 +4,7 @@
 
 **Colour.** Rani `#D60F72`, Genda `#FFB020`, Lilac `#CDB8F8`, Pista `#C5E294`, Blush `#FFC6D5`, on Malai `#FDF3E7` with Jamun `#360A30` for text. Every section owns one full colour field.
 
-**Type.** Anybody (variable width, 50 to 150 percent) for display. Words swell and squeeze like sound. Instrument Sans for reading. Baloo Tammudu 2 for Telugu.
+**Type.** Anybody (variable width, 50 to 150 percent) for display. Words swell and squeeze like sound. Instrument Sans for reading.
 
 **Motion.** Things stretch, rise like equaliser bars, or follow your hand. Nothing fades up just to fade up.
 1. Name: letters trade width with each other and play notes when sound is on.
