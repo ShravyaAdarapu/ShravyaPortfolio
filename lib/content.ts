@@ -4,7 +4,6 @@
  */
 export const site = {
   name: "Shravya Adarapu",
-  url: "https://example.com", // set to the final domain before launch
   description:
     "Shravya Adarapu works across digital growth, creative strategy, technology, content, brand communication and operations. See her website projects, content work and data engineering.",
   /** Fill these in and the contact section switches them on. */

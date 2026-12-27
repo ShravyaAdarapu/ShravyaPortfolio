@@ -4,9 +4,10 @@ import "@fontsource-variable/anybody/wdth.css";
 import "@fontsource-variable/instrument-sans/wght.css";
 import "./globals.css";
 import { site } from "@/lib/content";
+import { siteUrl } from "@/lib/url";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteUrl),
   title: { default: "Shravya Adarapu, growth, creative and technology", template: "%s, Shravya Adarapu" },
   description: site.description,
   alternates: { canonical: "/" },
@@ -17,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#cdb8f8" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { email, linkedin, instagram } = site.contact;
-  const ld = { "@context": "https://schema.org", "@type": "Person", name: site.name, url: site.url, ...(email && { email }), sameAs: [linkedin, instagram].filter(Boolean), alumniOf: "CVR College of Engineering", knowsAbout: ["Digital growth", "Creative strategy", "Technology", "Content", "Brand communication", "Operations"] };
+  const ld = { "@context": "https://schema.org", "@type": "Person", name: site.name, url: siteUrl, ...(email && { email }), sameAs: [linkedin, instagram].filter(Boolean), alumniOf: "CVR College of Engineering", knowsAbout: ["Digital growth", "Creative strategy", "Technology", "Content", "Brand communication", "Operations"] };
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />{children}</body>
