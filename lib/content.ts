@@ -1,0 +1,156 @@
+/**
+ * Everything the site says lives here. Edit this file to change words, links, photos and projects.
+ * Empty strings and empty lists are hidden on the page, so nothing unfinished shows to visitors.
+ */
+export const site = {
+  name: "Shravya Adarapu",
+  url: "https://example.com", // set to the final domain before launch
+  description:
+    "Shravya Adarapu works across digital growth, creative strategy, technology, content, brand communication and operations. See her website projects, content work and data engineering.",
+  /** Fill these in and the contact section switches them on. */
+  contact: { email: "", linkedin: "", instagram: "", phone: "" },
+  /** Drop photos in public/photos and set the path here, for example "photos/portrait.webp". */
+  photos: { portrait: "", portraitAlt: "Portrait of Shravya Adarapu", behindTheScenes: "", behindTheScenesAlt: "Shravya at a shoot" },
+};
+
+export const stations = [
+  { id: "top", label: "Hello" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Websites" },
+  { id: "more", label: "Content" },
+  { id: "data", label: "Data" },
+  { id: "journey", label: "Journey" },
+  { id: "mix", label: "Off air" },
+  { id: "contact", label: "Contact" },
+];
+
+export const disciplines = [
+  { name: "Digital growth", line: "Helping a brand get found, through search, local listings and the website itself." },
+  { name: "Creative strategy", line: "Working out what is worth saying before anyone picks up a camera." },
+  { name: "Technology", line: "Computer science by training, so data pipelines and AI workflows are familiar ground." },
+  { name: "Content", line: "Scripts, reels, podcast questions, carousels, and the calendar that holds them together." },
+  { name: "Brand communication", line: "Making sure a doctor, a founder and a school each sound like themselves." },
+  { name: "Operations", line: "Requirements, approvals, shoots and follow ups, all kept moving." },
+];
+
+export const strengths = [
+  "Communication and relationship building", "Research and analytical thinking", "Creative problem solving",
+  "Understanding business requirements", "Strategic thinking and execution", "Team and client coordination",
+  "Adaptability and curiosity", "Taking ownership of projects",
+];
+
+export type Shelf = { name: string; short: string; bg: string; fg: string; art: string; items: string[] };
+export const shelves: Shelf[] = [
+  { name: "Digital marketing and growth", short: "Growth", bg: "genda", fg: "jamun", art: "megaphone",
+    items: ["SEO optimization", "Local SEO", "Google Business Profile (GMB) management", "Keyword research", "Website optimization", "Digital presence management", "Social media management", "Content strategy"] },
+  { name: "Creative and content", short: "Creative", bg: "rani", fg: "malai", art: "clapper",
+    items: ["Script writing", "Reel and podcast concept development", "Storytelling", "Content ideation", "Creative direction", "Brand communication", "Content planning", "Social media copywriting"] },
+  { name: "Web and digital experiences", short: "Web", bg: "pista", fg: "jamun", art: "laptop",
+    items: ["Website planning", "Website development coordination", "Website content architecture", "UI/UX understanding", "Landing page optimization", "SEO friendly website structure", "Digital product and LMS planning"] },
+  { name: "Business and operations", short: "Business", bg: "lilac", fg: "jamun", art: "headphones",
+    items: ["Client communication", "Client relationship management", "Requirement gathering", "Project management", "Team coordination", "Operations management", "Stakeholder communication", "Competitor research", "Campaign coordination"] },
+  { name: "AI and technology", short: "AI", bg: "jamun", fg: "malai", art: "pipeline",
+    items: ["Prompt engineering", "ChatGPT", "Claude", "n8n", "AI workflow automation", "ChatGPT Dots", "Muse", "Decision API", "Vapi", "ElevenLabs", "Google Flow"] },
+];
+
+export type Shot = { src: string; w: number; h: number; alt: string; phone?: boolean };
+export type Project = {
+  slug: string; name: string; kind: string; bg: string; fg: string; art: string;
+  intro: string;
+  url: string;          // live website link
+  problem: string;      // problem and objective
+  role: string[];       // role and contributions
+  execution: string[];  // execution and tools
+  outcomes: string[];   // add only outcomes you can verify
+  shots: Shot[];
+};
+export const projects: Project[] = [
+  {
+    slug: "upsc-radio", name: "UPSC Radio", kind: "Educational platform", bg: "rani", fg: "malai", art: "radio",
+    intro: "A Telugu podcast for civil services aspirants, grown into a place to study.",
+    url: "https://www.upscradio.com/",
+    problem: "Aspirants listen in one place, look for past papers in another and take tests somewhere else. The platform needed to bring all of that together without losing the warmth of the podcast.",
+    role: ["Educational platform and digital experience", "Website structure", "Content presentation", "LMS planning"],
+    execution: ["Home page that opens onto mock tests, previous year papers, the blog and the podcast", "Mock test library with search, exam and price filters", "Student account, dashboard and wishlist", "English and Telugu language switch"],
+    outcomes: [],
+    shots: [
+      { src: "work/upsc-long.webp", w: 1374, h: 2551, alt: "UPSC Radio home page, from the hero to the footer" },
+      { src: "work/upsc-tests.webp", w: 1374, h: 868, alt: "UPSC Radio mock test library with search and filters" },
+      { src: "work/upsc-phone.webp", w: 485, h: 990, alt: "UPSC Radio mock tests on a phone", phone: true },
+    ],
+  },
+  {
+    slug: "altus-clinic", name: "Altus Clinic", kind: "Healthcare website", bg: "blush", fg: "jamun", art: "headphones",
+    intro: "One clinic, two specialities: ENT and kidney care.",
+    url: "https://altusentkidneycare.com/",
+    problem: "Someone with a blocked nose and someone with a kidney concern arrive at the same front door. The site had to point each of them to the right doctor, and to a booking, without confusion.",
+    role: ["Clinic website"],
+    execution: ["Separate paths for ENT care and kidney care", "Doctor profiles and patient information", "Appointment booking, with call and WhatsApp always in reach on phones"],
+    outcomes: [],
+    shots: [
+      { src: "work/altus-home.webp", w: 1374, h: 868, alt: "Altus Clinic home page" },
+      { src: "work/altus-ent.webp", w: 1374, h: 740, alt: "Altus Clinic ENT care page" },
+      { src: "work/altus-phone.webp", w: 485, h: 990, alt: "Altus Clinic ENT care page on a phone", phone: true },
+    ],
+  },
+  {
+    slug: "svs-medical-institutions", name: "SVS Medical Institutions", kind: "Institutional website", bg: "pista", fg: "jamun", art: "campus",
+    intro: "A website project for a group of medical institutions.",
+    url: "", problem: "", role: ["Website project"], execution: [], outcomes: [], shots: [],
+  },
+  {
+    slug: "fit-nation-gym", name: "Fit Nation Gym", kind: "Fitness website", bg: "genda", fg: "jamun", art: "dumbbell",
+    intro: "A website project for early alarms and heavy plates.",
+    url: "", problem: "", role: ["Website project"], execution: [], outcomes: [], shots: [],
+  },
+];
+
+export const flagship = [
+  { title: "One home for the whole journey", text: "UPSC Radio brings exam preparation and Telugu conversations about public service into one place.", y: 0 },
+  { title: "Listening counts as studying", text: "Podcast episodes and playlists sit right beside the practice material, so a break still moves you forward.", y: 0.42 },
+  { title: "Three clear doors", text: "Mock tests, previous year papers and the blog each get their own entrance from the home page.", y: 0.66 },
+  { title: "Planned like a classroom", text: "A test library filtered by exam and price, student accounts and a dashboard to come back to.", y: 1, tests: true },
+];
+
+export const programmes = [
+  { name: "Kathanika Media", art: "mic", bg: "lilac",
+    text: "Inside a Hyderabad media agency, I sit between the client, the camera and the calendar.",
+    items: ["Social media management", "Doctor coordination", "Content strategy", "Scriptwriting", "Shoot planning", "Client communication", "Content approvals", "Creative team coordination"] },
+  { name: "Healthcare and personal brands", art: "clapper", bg: "blush",
+    text: "Content for doctors, founders and education professionals, in words their audience would actually use.",
+    items: ["Reel concepts", "Podcast questions", "Scripts", "Carousels", "Content calendars", "Brand communication"] },
+  { name: "Education and creators", art: "books", bg: "genda",
+    text: "Communication, leadership, education and personal brand storytelling, including content planning and creative concepts for Anuj Gurwara and Sherwood Public School.",
+    items: ["Content planning", "Creative concepts", "Personal brand storytelling", "Leadership and communication themes"] },
+];
+
+export const finsight = {
+  name: "FinSight", full: "NovaCrest Bank, Big Data Engineering capstone",
+  text: "A capstone built around a bank and everything its transactions can tell you.",
+  stages: ["Data pipelines", "Transaction processing", "Fraud detection", "Customer risk scoring", "Power BI dashboards"],
+};
+export const tools = ["Python", "SQL", "Java", "Spark", "PySpark", "Hadoop", "HDFS", "Hive", "Kafka", "MongoDB", "Power BI"];
+export const education = [
+  { mark: "9.24", unit: "CGPA", what: "B.Tech in Computer Science and Engineering", where: "CVR College of Engineering" },
+  { mark: "97%", unit: "", what: "Sri Chaitanya", where: "" },
+  { mark: "90%", unit: "", what: "ICSE", where: "Johnson Grammar School" },
+];
+
+export const journey = [
+  { title: "Vice Chairperson", where: "CVR Technical CSE Club", text: "Leading and coordinating a team of about 150 members through college initiatives." },
+  { title: "5+ technical events", where: "Organised and coordinated", text: "Technical events for students, planned and seen through with the club." },
+  { title: "Ciencia", where: "Large scale college events", text: "Bigger crowds, more moving parts, and many teams to keep in step." },
+  { title: "10 clients", where: "Freelance", text: "Independent projects, working directly with each client." },
+  { title: "Kathanika Media", where: "Content, clients and coordination", text: "Doctors, founders and educators, and the teams who film them." },
+];
+
+/** The mixing desk. Sentences are built from the loudest two faders. */
+export const mixer = [
+  { name: "Growth", doing: "getting you found on Google", color: "genda" },
+  { name: "Strategy", doing: "finding the idea underneath the idea", color: "rani" },
+  { name: "Tech", doing: "wiring up an automation", color: "pista" },
+  { name: "Content", doing: "rewriting the first line of the script", color: "lilac" },
+  { name: "Brand", doing: "making you sound like you", color: "blush" },
+  { name: "Ops", doing: "chasing the last approval", color: "malai" },
+];

@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import CaseStudy from "@/components/CaseStudy";
+import { projects } from "@/lib/content";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => projects.map(p => ({ slug: p.slug }));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find(x => x.slug === slug);
+  return p ? { title: p.name, description: p.intro, alternates: { canonical: `/work/${p.slug}` } } : {};
+}
+
+export default async function Page({ params }: Props) {
+  const { slug } = await params, i = projects.findIndex(x => x.slug === slug);
+  if (i < 0) notFound();
+  const next = projects[(i + 1) % projects.length];
+  return <main><CaseStudy p={projects[i]} close={<Link className="btn btn-dark" href="/#work">All work</Link>} next={<p className="mt-24"><Link className="d text-[clamp(2rem,5vw,4.6rem)]" href={`/work/${next.slug}`}>Next, {next.name}</Link></p>} /></main>;
+}
