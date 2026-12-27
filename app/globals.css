@@ -118,6 +118,8 @@ input[type=range].fader:active { cursor: grabbing; }
 .misfit-head { position: relative; z-index: 3; }
 .misfit-say { grid-row: 4; min-height: 8.4rem; padding-top: 1.1rem; font-size: 17px; line-height: 1.4; }
 .misfit-say .h3 { font-size: clamp(1.7rem, 3svh, 2.4rem); margin-bottom: .3em; }
+.misfit-hint { display: flex; align-items: center; gap: .5em; margin-top: .7em; font-weight: 600; transition: opacity .3s; } .misfit-hint .arrow { width: 20px; height: 20px; min-width: 0; min-height: 0; animation: dip 1s ease-in-out infinite alternate; } .misfit-hint[data-off] { opacity: 0; }
+@keyframes dip { from { translate: 0 -3px; } to { translate: 0 4px; } }
 .misfit-line { animation: station .5s cubic-bezier(.2,.9,.3,1); }
 .perch { position: relative; grid-row: 3; rotate: -1.4deg; }
 .her { position: absolute; bottom: calc(100% - 1px); right: 0; height: var(--her, 40svh); width: auto; max-width: none; user-select: none; cursor: pointer; }
@@ -174,6 +176,84 @@ input[type=range].fader:active { cursor: grabbing; }
   .levels span { animation: level 3.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -900ms); }
 }
 @keyframes level { from { transform: translateY(0); } to { transform: translateY(9px); } }
+
+/* Small signs: which way to go, and what opens. */
+.arrow { flex: none; width: 1.5em; height: 1.5em; min-width: 24px; min-height: 24px; }
+.plus { flex: none; position: relative; display: inline-block; width: clamp(38px, .62em, 60px); aspect-ratio: 1; border: 3px solid currentColor; border-radius: 50%; transition: rotate .5s cubic-bezier(.2,1.4,.4,1), scale .4s cubic-bezier(.2,1.6,.4,1); }
+.plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46%; height: 4px; margin: -2px 0 0 -23%; border-radius: 9px; background: currentColor; transition: rotate .4s; }
+.plus::after { rotate: 90deg; } .plus[data-on] { rotate: 180deg; } .plus[data-on]::after { rotate: 0deg; }
+button:hover > .plus, button:hover .plus { scale: 1.12; }
+.btn-icon { width: 52px; padding: 0; } .btn-icon .arrow { width: 24px; height: 24px; }
+@media (max-width: 59.99rem) { .sheet .btn:not(.btn-icon) { padding-inline: 17px; } }
+
+/* Websites: all four at a glance, the big one, then the rest one at a time, with arrows and names to move between them. */
+.glance { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 44px; }
+.glance button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 9px 9px 13px; border-radius: 16px; text-align: left; transition: translate .5s cubic-bezier(.2,1.5,.4,1); }
+.glance-shot { flex: none; display: block; aspect-ratio: 16 / 10; min-height: 0; overflow: hidden; border-radius: 9px; background: #fff; }
+.glance-shot img { transition: scale .6s cubic-bezier(.2,.9,.3,1); }
+.glance-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; padding: 11px 5px 0; }
+.glance-name b { font-size: clamp(18px, 1.55vw, 25px); font-weight: 820; line-height: 1; } .glance-name .arrow { width: 22px; height: 22px; min-width: 0; min-height: 0; transition: translate .4s cubic-bezier(.2,1.6,.4,1); }
+@media (min-width: 60rem) { .glance { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; margin-top: 64px; } .glance button { padding: 11px 11px 15px; } }
+@media (hover: hover) { .glance button:hover { translate: 0 -8px; } .glance button:hover img { scale: 1.06; } .glance button:hover .arrow { translate: 0 5px; } }
+.pair { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Everything here leaves the last 88px free for the switcher, whatever the height of the screen. */
+.flag { position: sticky; top: 0; display: flex; flex-direction: column; height: calc(100svh - var(--bar)); overflow: clip; padding-top: 18px; }
+.flag-name { padding-inline: 20px; font-size: 21vw; line-height: .8; white-space: nowrap; }
+.flag-grid { position: relative; display: grid; align-content: start; gap: 20px; width: 100%; max-width: 1480px; margin: -5vw auto 0; padding-inline: 20px; }
+.flag-view { position: relative; overflow: hidden; height: clamp(96px, calc(100svh - 498px), 40svh); }
+.flag-phone { position: absolute; right: -10px; bottom: 8px; width: 24%; max-width: 210px; }
+.flag-words { position: relative; z-index: 10; } .flag-words p { max-width: 28rem; margin-top: 8px; font-size: 17px; line-height: 1.42; } .flag-words .pair { margin-top: 16px; }
+@media (max-width: 59.99rem) { .flag-words .btn, .site .btn { min-height: 48px; padding-inline: 13px; font-size: 16px; } .pair { gap: 8px; } }
+@media (max-width: 59.99rem) and (max-height: 610px) { .flag-words p { display: none; } .flag-view { height: calc(100svh - 400px); } }
+@media (min-width: 60rem) {
+  .flag { padding-top: 32px; } .flag-name { padding-inline: 40px; font-size: 17.6vw; }
+  .flag-grid { flex: 1; align-content: stretch; grid-template-columns: minmax(0,1.72fr) minmax(0,1fr); gap: 4vw; padding-inline: 40px; }
+  .flag-view { height: min(calc(100svh - 236px - 9.1vw), 40vw); }
+  .flag-phone { right: -5%; bottom: 84px; width: 27%; max-width: min(210px, 24svh); }
+  .flag-words { display: flex; flex-direction: column; justify-content: center; padding: 9vw 0 96px; } .flag-words p { margin-top: 18px; font-size: 20px; line-height: 1.5; } .flag-words .pair { margin-top: 30px; }
+}
+@media (min-width: 60rem) and (max-height: 739px) { .flag { padding-top: 24px; } .flag-name { font-size: 13.8vw; } .flag-view { height: min(calc(100svh - 228px - 6vw), 40vw); } .flag-words { padding-top: 6.4vw; } .flag-words p { margin-top: 10px; font-size: 18px; line-height: 1.42; } .flag-words .pair { margin-top: 18px; } }
+
+.sites-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.site-slot { flex: none; width: 90vw; scroll-snap-align: start; }
+.site { position: relative; display: flex; flex-direction: column; height: min(660px, calc(100svh - 84px)); padding: 26px 18px 0; overflow: clip; }
+.site-words { position: relative; } .site-name { margin: .1em 0 .2em; font-size: clamp(2.5rem, 11vw, 3.6rem); transition: font-stretch .7s cubic-bezier(.2,1.3,.4,1); }
+.site-intro { max-width: 25rem; margin-bottom: 18px; font-size: 18px; line-height: 1.42; }
+.site-link::after { content: ""; position: absolute; inset: -100vh -100vw; }
+.site-shots { position: relative; flex: 1; margin-top: 26px; pointer-events: none; }
+.site-desk { width: 122%; transition: translate .7s ease-out, rotate .7s ease-out; }
+.site-phone { position: absolute; left: -3%; top: 22%; width: 33%; } .site-phone .phone { transition: translate .7s ease-out, rotate .7s ease-out; }
+@media (min-width: 60rem) {
+  .sites-row { width: max-content; height: 100%; overflow: visible; scroll-snap-type: none; will-change: transform; }
+  .site-slot { width: 84vw; height: 100%; }
+  .site { display: grid; grid-template-columns: minmax(0,.47fr) minmax(0,1fr); align-items: center; gap: 4.6vw; height: 100%; padding: 14px 3.2vw 98px; }
+  .site-name { font-size: clamp(2.6rem, 4.4vw, 5.6rem); } .site-intro { margin-bottom: 26px; font-size: clamp(17px,1.15vw,21px); }
+  .site .pair { flex-wrap: nowrap; } .site .btn { padding-inline: 1.1vw; }
+  .site-shots { flex: none; margin: 0; }
+  .site-desk { width: min(100%, calc((100svh - var(--bar) - 190px) * 1.52)); margin-left: auto; }
+  .site-phone { left: -7.5%; top: auto; bottom: -5%; width: 20%; }
+}
+.site .btn, .site .btn:hover { font-stretch: 74%; }
+@media (hover: hover) { .site:hover .site-name { font-stretch: 88%; } .site:hover .site-desk { translate: 0 -10px; rotate: -.7deg; } .site:hover .phone { translate: 0 -16px; rotate: 2.5deg; } }
+
+.switch { position: sticky; z-index: 30; bottom: calc(var(--bar) + 22px); display: flex; justify-content: center; gap: 7px; width: calc(100% - 16px); height: 58px; margin: -80px auto 22px; font: 780 15.5px/1 var(--font-display); font-stretch: 74%; }
+.switch-names { position: relative; flex: 1; border-radius: 17px; background: var(--color-malai); color: var(--color-jamun); box-shadow: 0 14px 34px -8px rgb(54 10 48 / .6); }
+.switch ol { position: relative; display: flex; justify-content: space-between; height: 100%; padding: 5px; }
+.switch li { flex: 1 1 auto; } .switch li > * { display: grid; place-items: center; width: 100%; height: 100%; padding: 0 6px 1px; border-radius: 13px; white-space: nowrap; }
+/* the same names again in the lit colours, seen only through the window that slides along */
+.switch .switch-lit { position: absolute; inset: 0; background: var(--color-rani); color: var(--color-malai); border-radius: 17px; pointer-events: none; clip-path: inset(5px calc(100% - var(--x, 0px) - var(--w, 0px)) 5px var(--x, 0px) round 13px); }
+.switch-step { flex: none; display: grid; place-items: center; width: 54px; border-radius: 17px; background: var(--color-jamun); color: var(--color-malai); box-shadow: 0 14px 34px -8px rgb(54 10 48 / .6); transition: background .25s, color .25s; }
+.switch-step .arrow { width: 28px; height: 28px; transition: translate .35s cubic-bezier(.2,1.6,.4,1); }
+.switch-step:disabled { cursor: default; } .switch-step:disabled .arrow { opacity: .32; }
+.switch.hello [data-go] .arrow { animation: nudge .7s ease-in-out .5s 4 alternate; }
+@keyframes nudge { to { translate: 7px 0; } }
+@media (min-width: 60rem) {
+  .switch { width: max-content; height: 66px; gap: 10px; margin-top: -88px; font-size: 19px; } .switch-names { border-radius: 20px; } .switch ol { padding: 6px; }
+  .switch li > * { padding: 0 24px 1px; border-radius: 15px; } .switch .switch-lit { border-radius: 20px; clip-path: inset(6px calc(100% - var(--x, 0px) - var(--w, 0px)) 6px var(--x, 0px) round 15px); }
+  .switch-step { width: 76px; border-radius: 20px; } .switch-step .arrow { width: 33px; height: 33px; }
+}
+@media (hover: hover) { .switch li button:hover { background: rgb(54 10 48 / .1); } .switch-step:not(:disabled):hover { background: var(--color-genda); color: var(--color-jamun); } .switch-step:first-child:not(:disabled):hover .arrow { translate: -5px 0; } .switch-step:last-child:not(:disabled):hover .arrow { translate: 5px 0; } }
 
 /* Contact, part one: the headline simmers over a cup of chai. */
 .brew { position: relative; padding: clamp(92px,10vw,170px) 0 clamp(44px,5vw,86px); }

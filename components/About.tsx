@@ -4,7 +4,7 @@ import { disciplines, fits, site, story, strengths } from "@/lib/content";
 import { asset, clamp, lerp, reduced, trackProgress } from "@/lib/util";
 import { play } from "@/lib/sound";
 import Elastic from "./Elastic";
-import { Rise, Seam } from "./bits";
+import { Arrow, Rise, Seam } from "./bits";
 
 const LABELS = [...disciplines, fits], N = LABELS.length;
 const phone = () => innerWidth < 960;
@@ -59,6 +59,7 @@ function Misfit() {
         <div ref={head} className="misfit-head"><Rise className="d misfit-title">I have never fitted into one job title.</Rise></div>
         <div className="misfit-say" aria-hidden>
           <div key={i} className="misfit-line"><p className="d h3">{now.aside}</p><p>{now.line}</p></div>
+          <p className="misfit-hint" data-off={last || undefined}><Arrow to="down" />Keep scrolling, the next title is waiting</p>
         </div>
         <div ref={perch} className="perch">
           {/* eslint-disable-next-line @next/next/no-img-element */}

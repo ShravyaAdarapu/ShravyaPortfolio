@@ -14,7 +14,7 @@ export default function CaseStudy({ p, close, next }: { p: Project; close: React
   return (
     <article className={`min-h-full bg-c-${p.bg} fg-${p.fg} pb-28`}>
       <div className="sticky top-0 z-20 flex justify-end gap-2 p-4 lg:p-6">{close}</div>
-      <div className="wrap -mt-6">
+      <div className="wrap mt-1 lg:mt-3">
         <p className="text-[19px] font-semibold">{p.kind}</p>
         <h2 className="d mt-2 text-[clamp(3.2rem,12vw,11.5rem)]" style={{ fontStretch: "66%" }}>{p.name}</h2>
         <div className="mt-6 grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">

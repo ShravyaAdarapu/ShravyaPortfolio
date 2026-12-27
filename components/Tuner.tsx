@@ -42,7 +42,7 @@ export default function Tuner() {
           {stations.map((s, i) => <li key={s.id}><a data-st href={`#${s.id}`} aria-current={i === now ? "true" : undefined} className={s.id === "contact" ? "call block" : "block px-2 py-4"}>{s.label}</a></li>)}
         </ul>
         <div className="relative z-10 flex h-full items-center gap-1 pl-5 pr-2 pt-2 lg:hidden">
-          <span className="d mr-auto text-[19px]">{open ? "Pick a station" : stations[now].label}</span>
+          <span className="d mr-auto text-[19px]">{open ? "Go to" : stations[now].label}</span>
           <a href="#contact" onClick={() => setOpen(false)} className="call">Write to me</a>
           <button className="min-h-11 px-3 font-semibold" aria-expanded={open} aria-controls="stations" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
         </div>

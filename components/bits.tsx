@@ -22,6 +22,13 @@ export function Seam({ color }: { color: string }) {
   return <div ref={ref} aria-hidden className="seam" style={{ color: `var(--color-${color})` }}>{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div>;
 }
 
+const TURN = { right: 0, down: 90, left: 180, up: 270 };
+export const Arrow = ({ to = "right" }: { to?: keyof typeof TURN }) => (
+  <svg aria-hidden viewBox="0 0 28 28" className="arrow" style={{ rotate: `${TURN[to]}deg` }} fill="none" stroke="currentColor" strokeWidth={4.2} strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 14H22M14.5 5.5L23 14L14.5 22.5" /></svg>
+);
+/** A plus that turns into a minus, for anything that opens. */
+export const Plus = ({ on = false }: { on?: boolean }) => <i aria-hidden className="plus" data-on={on || undefined} />;
+
 /** Heading whose lines slide up from behind their own baseline, once. */
 export function Rise({ as: Tag = "h2", className = "", children, ...rest }: { as?: ElementType; className?: string; children: ReactNode; id?: string }) {
   const ref = useRef<HTMLElement>(null);

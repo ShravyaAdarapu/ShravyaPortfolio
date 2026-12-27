@@ -25,14 +25,14 @@ export const site = {
 };
 
 export const stations = [
-  { id: "top", label: "Hello" },
+  { id: "top", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "work", label: "Websites" },
   { id: "more", label: "Content" },
-  { id: "data", label: "Data" },
+  { id: "data", label: "Tech" },
   { id: "journey", label: "Journey" },
-  { id: "mix", label: "Off air" },
+  { id: "mix", label: "For fun" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -97,7 +97,7 @@ export const shelves: Shelf[] = [
 
 export type Shot = { src: string; w: number; h: number; alt: string; phone?: boolean };
 export type Project = {
-  slug: string; name: string; kind: string; bg: string; fg: string; art: string;
+  slug: string; name: string; short: string; kind: string; bg: string; fg: string; art: string;
   intro: string;
   url: string;          // live website link
   problem: string;      // problem and objective
@@ -108,7 +108,7 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
-    slug: "upsc-radio", name: "UPSC Radio", kind: "Educational platform", bg: "rani", fg: "malai", art: "radio",
+    slug: "upsc-radio", name: "UPSC Radio", short: "UPSC", kind: "Educational platform", bg: "rani", fg: "malai", art: "radio",
     intro: "A Telugu podcast for civil services aspirants, grown into a place to study.",
     url: "https://www.upscradio.com/",
     problem: "Aspirants listen in one place, look for past papers in another and take tests somewhere else. The platform needed to bring all of that together without losing the warmth of the podcast.",
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "altus-clinic", name: "Altus Clinic", kind: "Healthcare website", bg: "blush", fg: "jamun", art: "headphones",
+    slug: "altus-clinic", name: "Altus Clinic", short: "Altus", kind: "Healthcare website", bg: "blush", fg: "jamun", art: "headphones",
     intro: "One clinic, two specialities: ENT and kidney care.",
     url: "https://altusentkidneycare.com/",
     problem: "Someone with a blocked nose and someone with a kidney concern arrive at the same front door. The site had to point each of them to the right doctor, and to a booking, without confusion.",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "svs-medical-institutions", name: "SVS Medical Institutions", kind: "Institutional website", bg: "pista", fg: "jamun", art: "campus",
+    slug: "svs-medical-institutions", name: "SVS Medical Institutions", short: "SVS", kind: "Institutional website", bg: "pista", fg: "jamun", art: "campus",
     intro: "Medical, dental and nursing colleges in Mahabubnagar, under one roof online.",
     url: "https://svsgroupofinstitutions.vercel.app/",
     problem: "Three colleges and a teaching hospital serve very different visitors: applicants, students, parents, faculty and patients. The site had to let each of them find their own door quickly.",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "fit-nation-gym", name: "Fit Nation Gym", kind: "Fitness website, concept preview", bg: "genda", fg: "jamun", art: "dumbbell",
+    slug: "fit-nation-gym", name: "Fit Nation Gym", short: "Fit Nation", kind: "Fitness website, concept preview", bg: "genda", fg: "jamun", art: "dumbbell",
     intro: "Show up. Get stronger. A website for a Hyderabad gym with several branches.",
     url: "https://fit-nation.shravyaadarapu4.workers.dev/",
     problem: "Choosing a gym is a local decision. People want to know which branch is close, what is inside it and how to start, before they ever walk in.",

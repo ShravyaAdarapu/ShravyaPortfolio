@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { education, finsight, programmes, site, tools } from "@/lib/content";
 import { asset, clamp, loopWhileVisible, reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
-import { Art, Drift, Rise, Seam } from "./bits";
+import { Art, Drift, Plus, Rise, Seam } from "./bits";
 
 export function Programmes() {
   const [open, set] = useState(0);
@@ -11,14 +11,14 @@ export function Programmes() {
     <section id="more" className="relative overflow-clip bg-malai pb-[clamp(120px,16vw,260px)] pt-[clamp(80px,9vw,140px)]">
       <div className="wrap grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Rise className="d h2">Behind the camera, beside the client</Rise>
-        <p className="max-w-[27rem] text-[19px] lg:pb-3">Most of a good reel happens before anyone says action. This is the work around the work.</p>
+        <p className="max-w-[27rem] text-[19px] lg:pb-3">Most of a good reel happens before anyone says action. This is the work around the work. Press a name to open it.</p>
       </div>
       <div className="mt-14 lg:mt-20">
         {programmes.map((p, i) => {
           const on = open === i;
           return (
             <div key={p.name} className={`prog ${on ? "open" : ""} border-t-2 border-jamun transition-colors duration-500 last:border-b-2 ${on ? `bg-c-${p.bg}` : ""}`}>
-              <h3><button aria-expanded={on} aria-controls={`prog-${i}`} onClick={() => { set(on ? -1 : i); play(i + 2); }} className="d wrap block py-5 text-left text-[clamp(2rem,6.3vw,6.2rem)] lg:py-7" style={{ fontStretch: "68%" }}>{p.name}</button></h3>
+              <h3><button aria-expanded={on} aria-controls={`prog-${i}`} onClick={() => { set(on ? -1 : i); play(i + 2); }} className="d wrap flex items-center justify-between gap-5 py-5 text-left text-[clamp(2rem,6.3vw,6.2rem)] lg:py-7" style={{ fontStretch: "68%" }}>{p.name}<Plus on={on} /></button></h3>
               <div className="prog-panel" id={`prog-${i}`}><div>
                 <div className="wrap grid items-center gap-10 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.9fr)]">
                   <p className="text-[clamp(1.25rem,1.7vw,1.6rem)] font-medium leading-snug">{p.text}</p>

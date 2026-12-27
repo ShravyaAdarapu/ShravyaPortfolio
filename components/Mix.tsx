@@ -50,7 +50,7 @@ function Prints() {
   return (
     <div className="prints relative z-[4] mt-24 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-8 lg:mt-36 lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0" tabIndex={0} role="group" aria-label="Photos of Shravya at work">
       {site.prints.map((p, i) => (
-        <figure key={p.src} onPointerDown={lift} className="print w-[66vw] max-w-[290px] flex-none snap-center select-none bg-malai p-3 lg:w-[23vw] lg:max-w-[370px]" style={{ rotate: `${[-5, 3, -2, 6][i % 4]}deg` }}>
+        <figure key={p.src} data-cursor="Drag me" onPointerDown={lift} className="print w-[66vw] max-w-[290px] flex-none snap-center select-none bg-malai p-3 lg:w-[23vw] lg:max-w-[370px]" style={{ rotate: `${[-5, 3, -2, 6][i % 4]}deg` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(p.src)} width={p.w} height={p.h} alt={p.alt} loading="lazy" draggable={false} className="aspect-[5/6] w-full object-cover" />
           <figcaption className="d pb-1 pt-3 text-[20px] lg:text-[23px]">{p.note}</figcaption>
@@ -67,7 +67,7 @@ export default function Mix() {
     <section id="mix" className="relative overflow-clip bg-lilac pb-[clamp(120px,16vw,260px)] pt-[clamp(80px,9vw,140px)]">
       <div className="wrap grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Rise className="d h2">Mix your own Shravya</Rise>
-        <p className="max-w-[27rem] text-[19px] lg:pb-3">Every project needs a different balance of me. Push the faders and find out what I would be doing right now.</p>
+        <p className="max-w-[27rem] text-[19px] lg:pb-3">Every project needs a different balance of me. Move the sliders and find out what I would be doing right now.</p>
       </div>
       <Wave v={v} />
       <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
