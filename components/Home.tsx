@@ -4,13 +4,14 @@ import { projects, type Project } from "@/lib/content";
 import { reduced } from "@/lib/util";
 import { play } from "@/lib/sound";
 import About from "./About";
+import Apps from "./Apps";
 import { Arrow } from "./bits";
 import CaseStudy from "./CaseStudy";
 import Contact from "./Contact";
 import Hero from "./Hero";
 import Journey from "./Journey";
 import Mix from "./Mix";
-import { Data, Programmes } from "./More";
+import { Programmes } from "./More";
 import Skills from "./Skills";
 import Tuner from "./Tuner";
 import Work from "./Work";
@@ -51,7 +52,7 @@ export default function Home() {
     <>
       <div aria-hidden className="intro">{[..."SHRAVYA"].map((l, i) => <b key={i} style={{ ["--i" as string]: i }}><span>{l}</span></b>)}</div>
       <Tuner />
-      <main><Hero /><About /><Skills /><Work open={open} /><Programmes /><Data /><Journey /><Mix /><Contact /></main>
+      <main><Hero /><About /><Skills /><Work open={open} /><Programmes /><Apps /><Journey /><Mix /><Contact /></main>
       <dialog ref={dlg} className="sheet" aria-label={p?.name ?? "Project"} onCancel={e => { e.preventDefault(); close(); }}>
         {p && <CaseStudy key={p.slug} p={p} close={<><div className="mr-auto flex gap-2">{[-1, 1].map(d => <button key={d} className="btn btn-dark btn-icon" onClick={() => turn(d)} aria-label={`${d < 0 ? "Previous" : "Next"} website, ${beside(d).name}`}><Arrow to={d < 0 ? "left" : "right"} /></button>)}</div><a className="btn btn-light" href="#letter" data-write>Write to me</a><button className="btn btn-dark" onClick={close}>Close</button></>}
           next={<p className="mt-24"><button className="d text-left text-[clamp(2rem,5vw,4.6rem)]" onClick={() => turn(1)}>Next, {next!.name}</button></p>} />}

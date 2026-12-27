@@ -28,7 +28,7 @@ export const stations = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "work", label: "Websites" },
+  { id: "work", label: "Projects" },
   { id: "more", label: "Content" },
   { id: "data", label: "Tech" },
   { id: "journey", label: "Journey" },
@@ -184,11 +184,85 @@ export const programmes = [
     items: ["Content planning", "Creative concepts", "Personal brand storytelling", "Leadership and communication themes"] },
 ];
 
-export const finsight = {
-  name: "FinSight", full: "NovaCrest Bank, Big Data Engineering capstone",
-  text: "A capstone built around a bank and everything its transactions can tell you.",
-  stages: ["Data pipelines", "Transaction processing", "Fraud detection", "Customer risk scoring", "Power BI dashboards"],
-};
+/** Three things from her engineering side. What each one does is taken from its own code, and so is the list of what she added. */
+export type App = { slug: string; name: string; short: string; kind: string; title: string; intro: string; story: string; made?: string; live?: string; code?: string; bg: string; fg: string };
+export const apps: App[] = [
+  {
+    slug: "prepwise", name: "PrepWise", short: "PrepWise", kind: "Interview practice app", bg: "lilac", fg: "jamun",
+    title: "This one talks back.",
+    intro: "PrepWise is an interview coach. An AI interviewer asks you questions out loud, listens to your answers and scores you on five things. It has been told not to be lenient.",
+    story: "My major project in college. It began as a JavaScript Mastery course, then I kept going: 50 job roles, a dashboard of your scores, a weekly leaderboard, study links for every role, and feedback you can save as a PDF.",
+    made: "Next.js, Firebase, Vapi and Google Gemini",
+    live: "https://major-project-final2.vercel.app", code: "https://github.com/ShravyaAdarapu/MajorProjectFinal2",
+  },
+  {
+    slug: "travel-advisor", name: "Travel Advisor", short: "Travel", kind: "Map of places around you", bg: "pista", fg: "jamun",
+    title: "This one knows where to eat.",
+    intro: "Travel Advisor opens a map around you and fills it with restaurants, hotels and sights, each with its rating and price. Search another city and the map moves there.",
+    story: "A JavaScript Mastery course project that I set up, made sturdier and put online. Three services feed one screen: Google Maps, live places and the weather.",
+    made: "React, Google Maps, Material UI and RapidAPI",
+    // the Google Maps key of the live copy has stopped working, so it is not linked. Add live: "https://..." here once the map loads again.
+    code: "https://github.com/ShravyaAdarapu/TravelAdvisorMain",
+  },
+  {
+    slug: "finsight", name: "FinSight", short: "FinSight", kind: "Big Data Engineering capstone", bg: "jamun", fg: "malai",
+    title: "This one gets suspicious.",
+    intro: "FinSight is my Big Data Engineering capstone, built around NovaCrest Bank. It follows every transaction from raw data to a report, and looks for the ones that do not belong.",
+    story: "",
+  },
+];
+export const finsightStages = ["Data pipelines", "Transaction processing", "Fraud detection", "Customer risk scoring", "Power BI dashboards"];
+
+/** A pocket version of PrepWise. The first two questions are the ones in the real app. Scores are in the order of `marks`. */
+export const marks = ["Communication", "Technical knowledge", "Problem solving", "Cultural fit", "Confidence and clarity"];
+export const interview = [
+  { role: "Frontend Developer", ask: "What is React?", answers: [
+    { say: "A library for building screens out of small pieces.", marks: [86, 88, 78, 80, 84], back: "Short and right. Give me an example next time and I am impressed." },
+    { say: "Something my friend uses.", marks: [52, 12, 20, 48, 40], back: "Then I should be interviewing your friend." },
+    { say: "What you do when someone jumps out at you.", marks: [70, 4, 22, 74, 90], back: "Wrong React. Full marks for confidence, though." },
+  ] },
+  { role: "Any role you like", ask: "Tell me about your experience relevant to this role.", answers: [
+    { say: "I took an idea, built it, and here is what changed.", marks: [88, 74, 84, 82, 86], back: "A story with a result. That is the part people remember." },
+    { say: "It is all in my resume.", marks: [30, 40, 26, 34, 52], back: "I have read it. I wanted to hear you." },
+    { say: "I once fixed the office printer.", marks: [66, 48, 80, 78, 70], back: "Do not laugh. That is problem solving." },
+  ] },
+  { role: "UI/UX Designer", ask: "What makes a page easy to use?", answers: [
+    { say: "You never have to think about it.", marks: [84, 80, 78, 82, 88], back: "I did not have to think about that answer either. Good." },
+    { say: "More buttons.", marks: [40, 18, 22, 44, 76], back: "Bold. Please stay away from my website." },
+    { say: "It depends.", marks: [48, 44, 40, 60, 38], back: "It always does. On what?" },
+  ] },
+];
+/** Made up places for the pocket map. x and y are percentages of the map. The ratings use the same steps as the real app. */
+export const placeKinds = ["Food", "Stay", "See"], placeRatings = [{ over: 0, name: "Any" }, { over: 3, name: "3" }, { over: 4, name: "4" }, { over: 4.5, name: "4.5" }];
+export const places = [
+  { kind: 0, x: 21, y: 37, name: "Dosa on the corner", rate: 4.6, note: "Crisp, quick, and gone by eleven." },
+  { kind: 0, x: 63, y: 30, name: "The biryani everyone agrees on", rate: 4.8, note: "Go hungry. Go early." },
+  { kind: 0, x: 37, y: 60, name: "Irani chai, two biscuits", rate: 4.3, note: "You will stay longer than planned." },
+  { kind: 0, x: 82, y: 63, name: "Cafe with one plug point", rate: 3.4, note: "Good coffee. Bring a charged laptop." },
+  { kind: 0, x: 63, y: 84, name: "Momos after midnight", rate: 2.9, note: "Better at midnight than at noon." },
+  { kind: 1, x: 14, y: 58, name: "Hotel with the good breakfast", rate: 4.4, note: "Check in for the poori." },
+  { kind: 1, x: 71, y: 41, name: "Quiet room by the lake", rate: 4.7, note: "The view does most of the work." },
+  { kind: 1, x: 34, y: 29, name: "Cheap and cheerful", rate: 3.2, note: "Exactly what it says." },
+  { kind: 1, x: 85, y: 78, name: "The one with a pool", rate: 4.1, note: "The pool is real. I checked." },
+  { kind: 1, x: 53, y: 82, name: "Four floors, no lift", rate: 2.8, note: "Free exercise with every stay." },
+  { kind: 2, x: 29, y: 61, name: "Old fort at sunset", rate: 4.9, note: "Wear shoes you can climb in." },
+  { kind: 2, x: 58, y: 38, name: "A long walk by the water", rate: 4.6, note: "Roasted corn is part of the route." },
+  { kind: 2, x: 84, y: 34, name: "Museum without a queue", rate: 4.2, note: "Go on a weekday." },
+  { kind: 2, x: 15, y: 36, name: "Viewpoint for photos", rate: 3.9, note: "Everyone faces the wrong way." },
+  { kind: 2, x: 72, y: 72, name: "The mall, again", rate: 3.1, note: "It has parking and air conditioning." },
+];
+/** Made up payments for the pocket FinSight. `risk` runs from 0 to 100. */
+export const payments = [
+  { why: "Twelve gift cards at three in the morning. Nobody has that many birthdays.", slips: [
+    { at: "8:40 am", what: "Chai", sum: "₹30", risk: 2 }, { at: "1:10 pm", what: "Lunch for two", sum: "₹460", risk: 5 }, { at: "3:07 am", what: "Twelve gift cards", sum: "₹96,000", risk: 97 }, { at: "7:30 pm", what: "Bus pass", sum: "₹1,150", risk: 4 },
+  ] },
+  { why: "Groceries in Hyderabad, then shoes in Paris seven minutes later. That is a very fast flight.", slips: [
+    { at: "10:15 am", what: "Groceries, Hyderabad", sum: "₹1,240", risk: 6 }, { at: "10:22 am", what: "Shoes, Paris", sum: "₹38,900", risk: 94 }, { at: "2:00 pm", what: "Phone recharge", sum: "₹299", risk: 3 }, { at: "6:45 pm", what: "Cinema tickets", sum: "₹700", risk: 5 },
+  ] },
+  { why: "One rupee to see if the card works, then everything on it a minute later.", slips: [
+    { at: "9:00 am", what: "Rent", sum: "₹14,000", risk: 8 }, { at: "11:31 am", what: "Unknown shop", sum: "₹1", risk: 41 }, { at: "5:20 pm", what: "Samosas", sum: "₹80", risk: 2 }, { at: "11:32 am", what: "Same unknown shop", sum: "₹1,49,999", risk: 98 },
+  ] },
+];
 export const tools = ["Python", "SQL", "Java", "Spark", "PySpark", "Hadoop", "HDFS", "Hive", "Kafka", "MongoDB", "Power BI"];
 export const education = [
   { mark: "9.24", unit: "CGPA", what: "B.Tech in Computer Science and Engineering", where: "CVR College of Engineering" },
